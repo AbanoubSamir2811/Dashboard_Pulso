@@ -1,0 +1,47 @@
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { login, register } from "./AuthService";
+
+export const emitRegister = createAsyncThunk(
+  "/auth/register",
+  async (values) => {
+    return await register({ values });
+  }
+);
+export const emitLogin = createAsyncThunk("/auth/login", async (values) => {
+  return await login({ values });
+});
+
+export const authSlice = createSlice({
+  name: "auth",
+  initialState: {
+    id: localStorage.getItem("id") || "",
+  },
+  extraReducers: (builder) => {
+    builder.addCase(emitRegister.fulfilled, (state, action) => {
+      state.id = action.payload.uid;
+      localStorage.setItem("id", action.payload.uid);
+      localStorage.setItem(
+        "username",
+        action.payload.email?.split("@")[0] ?? ""
+      );
+    });
+    builder.addCase(emitRegister.rejected, (_state, action) => {
+      throw new Error(action.error.message);
+    });
+
+    builder.addCase(emitLogin.fulfilled, (state, action) => {
+      state.id = action.payload.uid;
+      localStorage.setItem("id", action.payload.uid);
+      localStorage.setItem(
+        "username",
+        action.payload.email?.split("@")[0] ?? ""
+      );
+      console.log("HHH", localStorage.getItem("id"));
+    });
+    builder.addCase(emitLogin.rejected, (_state, action) => {
+      throw new Error(action.error.message);
+    });
+  },
+  reducers: {},
+});
+export default authSlice.reducer;

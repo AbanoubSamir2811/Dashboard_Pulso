@@ -1,17 +1,17 @@
-import AppDivider from '../../../core/globelComponents/AppDivider';
-import arrow from '../../../assets/down-right.png'
+import arrow from "../../../assets/down-right.png";
+import AppDivider from "../../../Core/globelComponents/AppDivider";
 
 function DoctorCard({
-    title,
-    subTitle,
-    img,
-  }: {
-    title: string;
-    subTitle: string;
-    img: string;
-  }) {
-    return (
-        <>
+  title,
+  subTitle,
+  img,
+}: {
+  title: string;
+  subTitle: string;
+  img: string;
+}) {
+  return (
+    <>
       <div className="w-[100%] rounded-[2rem] flex flex-col bg-[#F6F7F7] p-[2rem] gap-[2rem]  border-[.1rem] hover:translate-y-[-.4rem] hover:transition duration-75">
         <div>
           <p className="text-[1.5rem] font-bold">{title}</p>
@@ -24,7 +24,9 @@ function DoctorCard({
         />
         <AppDivider />
         <div>
-            Lorem ipsum dolor sit amet consecteturt Quidem adipisci quo ratione iste officia! Animi saepe obcaecati provident eos commodi excepturi nihil quasi temporibus non?
+          Lorem ipsum dolor sit amet consecteturt Quidem adipisci quo ratione
+          iste officia! Animi saepe obcaecati provident eos commodi excepturi
+          nihil quasi temporibus non?
         </div>
         <div className="flex justify-between items-center">
           <div className="flex gap-2">
@@ -36,7 +38,7 @@ function DoctorCard({
         </div>
       </div>
     </>
-      )
+  );
 }
 
-export default DoctorCard
+export default DoctorCard;

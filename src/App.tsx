@@ -5,16 +5,26 @@ import DashboardScreen from "./Features/Dashboard/DashboardScreen";
 import DepartmentScreen from "./Features/Departments/DepartmentScreen";
 import DoctorsScreen from "./Features/Doctors/DoctorsScreen";
 import SettingScreen from "./Features/Settings/SettingScreen";
+import { Login } from "./Features/Auth/Login";
+import { SignUp } from "./Features/Auth/SignUp";
+import IsAuthinticated from "./Features/Auth/IsAuthinticated";
+import IsNotAuthunticated from "./Features/Auth/IsNotAuthunticated";
 
 function App() {
   return (
     <>
       <Routes>
-        <Route element={<HomeScreen />}>
-          <Route path="/" element={<DashboardScreen />} />
-          <Route path="/departments" element={<DepartmentScreen />} />
-          <Route path="/doctors" element={<DoctorsScreen />} />
-          <Route path="/setting" element={<SettingScreen />} />
+        <Route element={<IsNotAuthunticated />}>
+          <Route path="/register" element={<SignUp />} />
+          <Route path="/login" element={<Login />} />
+        </Route>
+        <Route element={<IsAuthinticated />}>
+          <Route element={<HomeScreen />}>
+            <Route path="/" element={<DashboardScreen />} />
+            <Route path="/departments" element={<DepartmentScreen />} />
+            <Route path="/doctors" element={<DoctorsScreen />} />
+            <Route path="/setting" element={<SettingScreen />} />
+          </Route>
         </Route>
         <Route path="*" element={<p>Not Found </p>} />
       </Routes>
