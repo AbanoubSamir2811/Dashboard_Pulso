@@ -1,9 +1,9 @@
-import cover from "../../../assets/react.svg";
+import cover from "../../../assets/doctor_1.png";
 
 function DoctorItem() {
   return (
     <div>
-        <li className="py-3 sm:py-4">
+      <li className="py-3 sm:py-4">
         <div className="flex items-center space-x-4">
           <div className="shrink-0">
             <img
@@ -22,13 +22,10 @@ function DoctorItem() {
               email@windster.com
             </p>
           </div>
-          <div className="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-            $320
-          </div>
         </div>
       </li>
     </div>
-  )
+  );
 }
 
-export default DoctorItem
+export default DoctorItem;

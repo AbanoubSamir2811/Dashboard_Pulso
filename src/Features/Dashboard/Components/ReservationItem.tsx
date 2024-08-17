@@ -1,4 +1,4 @@
-import cover from "../../../assets/react.svg";
+import cover from "../../../assets/doctor_1.png";
 function ReservationItem() {
   return (
     <div>
@@ -20,9 +20,6 @@ function ReservationItem() {
             <p className="truncate text-sm text-gray-500 dark:text-gray-400">
               email@windster.com
             </p>
-          </div>
-          <div className="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-            $320
           </div>
         </div>
       </li>

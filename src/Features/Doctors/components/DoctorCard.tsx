@@ -12,7 +12,7 @@ function DoctorCard({
 }) {
   return (
     <>
-      <div className="w-[100%] rounded-[2rem] flex flex-col bg-[#F6F7F7] p-[2rem] gap-[2rem]  border-[.1rem] hover:translate-y-[-.4rem] hover:transition duration-75">
+      <div className="h-[90vh] w-[100%] rounded-[2rem] flex flex-col bg-[#F6F7F7] p-[2rem] gap-[2rem]  border-[.1rem] hover:translate-y-[-.4rem] hover:transition duration-75">
         <div>
           <p className="text-[1.5rem] font-bold">{title}</p>
           <p>{subTitle}</p>

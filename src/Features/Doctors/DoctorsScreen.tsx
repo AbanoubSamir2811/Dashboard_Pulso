@@ -11,17 +11,18 @@ function DoctorsScreen() {
   }
 
   return (
-    <div className="">
+    <div className="pb-[5rem]">
+      <h1 className="font-bold text-[2rem] mb-[1rem]">Hire doctors</h1>
       <TextInput
         value={input}
         onChange={changeData}
         id="username3"
         type="text"
         addon={<div>Search</div>}
-        className="border-none h-10 outline-none w-[100%] m-2"
-        placeholder="Search by Email"
+        className="border-none outline-none w-[100%]"
+        placeholder="write doctor email ..."
       />
-      <div className="grid grid-cols-2 gap-[2rem] md:grid-cols-2  mt-14">
+      <div className="flex  gap-[1.5rem] mt-14">
         <AllDoctorsCard title="Our Doctors" />
         <DoctorItem
           title="Mark goffman"
