@@ -1,37 +1,34 @@
-import React from 'react'
-import cover from "../../../assets/react.svg";
-import { Button } from 'flowbite-react';
+import { Button } from "flowbite-react";
 
-function DepartementItem({title, onEdit, index, onDelete, editStyle}) {
+function DepartementItem({
+  isSelected,
+  name,
+  onSelected: onTap,
+  onDelete,
+}: {
+  name: string;
+  isSelected: boolean;
+  onDelete: VoidFunction;
+  onSelected: VoidFunction;
+}) {
   return (
-    <div onClick={() => onEdit(index)} className={editStyle&& "bg-black"}>
-        <li className="py-3 sm:py-4">
-        <div className="flex items-center space-x-4">
-        <div className="shrink-0">
-            <img
-            alt="Neil image"
-            height="32"
-            src={cover}
-            width="32"
-            className="rounded-full"
-            />
-        </div>
-        <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-gray-900 dark:text-white">
-            {title}
-            </p>
-            <p className="truncate text-sm text-gray-500 dark:text-gray-400">
-            email@windster.com
-            </p>
-        </div>
-        <div className="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-            $320
-        </div>
-            <Button className="rounded-s-none h-10" onClick={() => onDelete(index)}>delete</Button>
-        </div>
-    </li>
-  </div>
-  )
+    <div
+      className={`
+       ${
+         isSelected && "bg-blue-200"
+       } transition duration-150  cursor-pointer shadow-[_1px_1px_4px_1px_rgba(0,0,0,0.3)] rounded-[.5rem]  flex justify-between items-center`}
+    >
+      <p
+        onClick={onTap}
+        className="w-[100%] h-[100%] p-[.5rem] text-[1rem] font-medium text-gray-900 dark:text-white"
+      >
+        {name}
+      </p>
+      <Button className="m-[.5rem]" onClick={onDelete} color="failure" pill>
+        delete
+      </Button>
+    </div>
+  );
 }
 
-export default DepartementItem
+export default DepartementItem;

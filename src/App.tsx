@@ -9,6 +9,7 @@ import { Login } from "./Features/Auth/Login";
 import { SignUp } from "./Features/Auth/SignUp";
 import IsAuthinticated from "./Features/Auth/IsAuthinticated";
 import IsNotAuthunticated from "./Features/Auth/IsNotAuthunticated";
+import DoctorProfile from "./Features/Doctors/Profile/DoctorProfile";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Route path="/departments" element={<DepartmentScreen />} />
             <Route path="/doctors" element={<DoctorsScreen />} />
             <Route path="/setting" element={<SettingScreen />} />
+            <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
           </Route>
         </Route>
         <Route path="*" element={<p>Not Found </p>} />

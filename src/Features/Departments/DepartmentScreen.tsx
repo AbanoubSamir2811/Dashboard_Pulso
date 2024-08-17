@@ -1,63 +1,154 @@
-import { Button, TextInput } from 'flowbite-react';
-import React, { useState } from 'react'
-import DepartementItem from './components/DepartementItem';
+import { TextInput } from "flowbite-react";
+import { z } from "zod";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  emitAddDepartment,
+  emitDeleteDepartment,
+  emitUpdateDepartment,
+} from "./Logic/DepartmentSlice";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import DepartmentList from "./components/DepartmentList";
+import { useEffect, useState } from "react";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { db } from "../../Firebase/configs";
+
+const schema = z.object({
+  name: z.string().min(2, "name is required"),
+});
+type InputField = z.infer<typeof schema>;
 
 function DepartmentScreen() {
-    let [input, setInput] = useState("");
-  let [todo, SetTodo] = useState([]);
-  function changeData(e) {
-    setInput(e.target.value);
-  }
-  function save() {
-    if (input == "") {
-      alert("must enter value");
+  const dispatch = useDispatch();
+  // const departmentsListRedux = useSelector((state) => state.department.list);
+  const [departmentListState, setDepartmentListState] = useState([]);
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<InputField>({
+    resolver: zodResolver(schema),
+  });
+
+  // Fetch departments on component mount
+  useEffect(() => {
+    const departmentRef = collection(db, "departments");
+    const q = query(
+      departmentRef,
+      where("center_id", "==", localStorage.getItem("id"))
+    );
+    onSnapshot(q, (querySnapshot) => {
+      const departments = querySnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      console.log(departments);
+      setDepartmentListState([...departments]);
+    });
+  }, []);
+
+  const onSubmit: SubmitHandler<InputField> = (values) => {
+    if (selectedItem) {
+      onUpdate({ values });
     } else {
-      SetTodo([...todo, { title: input, isDone: false, isEdit: false }]);
-      setInput("");
+      onCreate({ values });
     }
-  }
-  function changeDone(index) {
-    todo[index].isDone = !todo[index].isDone; // change in memeory
-    SetTodo([...todo]);
-  }
-  function deleteTodo(index) {
-    todo.splice(index, 1);
-    SetTodo([...todo]);
-  }
-  function editTodo(index){
-    todo.isEdit = !todo.isEdit;
-    console.log(todo.isEdit)
-    localStorage.setItem('index',index);
-    input=todo[index].title;
-    setInput(input);
-  }
-  function edit(){
-    todo.isEdit = !todo.isEdit;
-    let index = localStorage.getItem('index');
-    todo[index].title = input;
-    SetTodo([...todo]);
-    setInput("");
-  }
+  };
+
+  const onSelectedItem = (item) => {
+    setValue("name", item.name);
+    setSelectedItem(item);
+  };
+
+  const onCreate = async ({ values }) => {
+    try {
+      const response = await dispatch(emitAddDepartment(values));
+      if (!response.error) {
+        toast.success("Department added successfully");
+        setValue("name", "");
+        setSelectedItem(null);
+      } else {
+        toast.error("Failed to add department");
+      }
+    } catch (e) {
+      setError("root", {
+        message: `${e}`,
+      });
+    }
+  };
+
+  const onUpdate = async ({ values }) => {
+    try {
+      const response = await dispatch(
+        emitUpdateDepartment({ ...selectedItem, name: values.name })
+      );
+      if (!response.error) {
+        toast.success("Department updated successfully");
+        setValue("name", "");
+        setSelectedItem(null);
+      } else {
+        toast.error("Failed to update department");
+      }
+    } catch (error) {
+      toast.error(error.message || "An error occurred");
+    }
+  };
+
+  const onDelete = async (id) => {
+    try {
+      const response = await dispatch(emitDeleteDepartment(id));
+      if (!response.error) {
+        toast.success("Department removed successfully");
+      } else {
+        toast.error("Failed to remove department");
+      }
+    } catch (error) {
+      toast.error(error.message || "An error occurred");
+    }
+  };
+
   return (
-    <div className="mx-auto w-[80vw]">
-      <div className=" w-[80vw] flex justify-center">
-        <TextInput
-        value={input}
-        onChange={changeData}
-        id="username3"
-        type="text"
-        addon={<div onClick={!todo.isEdit ? save : edit} className="border-none w-fit text-nowrap h-10 pt-2.5">{!todo.isEdit ? "Add Department" : "Update Departemnt"}</div>}
-        className="border-none h-10 outline-none w-[60vw] m-2"
-      />
+    <div>
+      <div className="mx-auto w-[80vw]">
+        <ToastContainer progressStyle={{ background: "blue" }} />
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <TextInput
+            {...register("name")}
+            type="text"
+            placeholder="Department name ..."
+            addon={
+              <button className="font-semibold" type="submit">
+                {isSubmitting ? "Loading ..." : selectedItem ? "Update" : "Add"}
+              </button>
+            }
+            className="border-none outline-none"
+          />
+          {errors.name && (
+            <h1 className="text-[1rem] text-red-700">
+              {errors.name.message ?? ""}
+            </h1>
+          )}
+          {errors.root && (
+            <h1 className="text-[1rem] text-red-700">
+              {errors.root.message ?? ""}
+            </h1>
+          )}
+        </form>
+        <DepartmentList
+          departments={departmentListState}
+          onDelete={onDelete}
+          SelectedItem={selectedItem}
+          onSelectedItem={onSelectedItem}
+        />
       </div>
-      <ul>
-        {todo.map((item, index) => (
-          <DepartementItem key={index} title={item.title} editStyle={item.isEdit} index={index} onEdit={editTodo} onDelete={deleteTodo}/>
-        ))}
-      </ul>
     </div>
   );
-
 }
 
-export default DepartmentScreen
+export default DepartmentScreen;
