@@ -6,8 +6,9 @@ export default function SideNavBarBtnsList() {
       <SideNavBarBtn target="" title={"Dashboard"} />
       <SideNavBarBtn target="departments" title={"Departments"} />
       <SideNavBarBtn target="doctors" title={"Doctors"} />
-      <SideNavBarBtn target="Summary" title={"Summary"} />
-      <SideNavBarBtn target="Accounts" title={"Accounts"} />
+      <SideNavBarBtn target="working_hours" title={"Working hours"} />
+      {/* <SideNavBarBtn target="Summary" title={"Summary"} />
+      <SideNavBarBtn target="Accounts" title={"Accounts"} /> */}
       <SideNavBarBtn target="setting" title={"Settings"} />
     </div>
   );

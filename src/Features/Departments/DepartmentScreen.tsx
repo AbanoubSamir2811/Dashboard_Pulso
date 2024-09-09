@@ -115,7 +115,7 @@ function DepartmentScreen() {
 
   return (
     <div>
-      <div className="mx-auto w-[80vw]">
+      <div className="mx-auto">
         <ToastContainer progressStyle={{ background: "blue" }} />
         <form onSubmit={handleSubmit(onSubmit)}>
           <TextInput
