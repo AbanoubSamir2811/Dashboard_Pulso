@@ -66,6 +66,8 @@ function DoctorsScreen() {
             name={searchedDoctor?.name}
             info={searchedDoctor?.info}
             img={searchedDoctor?.image}
+            id={searchedDoctor?.id}
+            centerid={searchedDoctor?.centerId}
           />
         )}
         <AllDoctorsCard title="Our Doctors" />
