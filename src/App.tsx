@@ -10,6 +10,7 @@ import { SignUp } from "./Features/Auth/SignUp";
 import IsAuthinticated from "./Features/Auth/IsAuthinticated";
 import IsNotAuthunticated from "./Features/Auth/IsNotAuthunticated";
 import DoctorProfile from "./Features/Doctors/Profile/DoctorProfile";
+import WorkingHoursScreen from "./Features/WorkingHours/Ui/WorkingHoursScreen";
 import CreateBlogPage from "./Features/Blog/CreateBlogPage";
 import UpdateBlogPage from "./Features/Blog/UpdateBlogPage";
 import Blogs from "./Features/Blog/Blogs";
@@ -29,6 +30,7 @@ function App() {
             <Route path="/doctors" element={<DoctorsScreen />} />
             <Route path="/setting" element={<SettingScreen />} />
             <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
+            <Route path="/working_hours" element={<WorkingHoursScreen />} />
             <Route path="/create" element={<CreateBlogPage />} />
             <Route path="/blogs" element={<Blogs />} />
         <Route path="/update" element={<UpdateBlogPage />} />
