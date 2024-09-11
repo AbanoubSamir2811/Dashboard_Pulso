@@ -35,13 +35,15 @@ function ReservationListItems({
   const [reservations, setReservations] = useState([]);
   useEffect(() => {
     const fetchReservationsWithUser = async () => {
+      let doctorId = localStorage.getItem("id");
+
       const usersRef = collection(db, "users");
       const reservationRef = collection(db, "reservations");
 
       const q = query(
         reservationRef,
         orderBy("reservationDateTime", "desc"),
-        where("doctor_id", "==", "kIP4KUPI6QPCpHrYvI5vp9S8b7E2"),
+        where("doctor_id", "==", doctorId),
         where("status", "==", status ?? resrvationsStatus.pending),
         where("reservationDate", "==", helpersFunctions.getCurrentDate())
       );

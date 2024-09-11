@@ -32,10 +32,11 @@ function AllReservationsList({}: {}) {
     const fetchReservationsWithUser = async () => {
       const usersRef = collection(db, "users");
       const reservationRef = collection(db, "reservations");
+      let doctorId = localStorage.getItem("id");
 
       let q = query(
         reservationRef,
-        where("doctor_id", "==", "kIP4KUPI6QPCpHrYvI5vp9S8b7E2"),
+        where("doctor_id", "==", doctorId),
         orderBy("reservationDateTime", "desc")
       );
       if (status) {
