@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import AppButton from "../../core/globelComponents/AppButton";
 import { AppAlertModal } from "../../core/globelComponents/AppAlertModal";
+import { ToastContainer } from "react-toastify";
 
 export default function SettingScreen() {
   const [openModal, setOpenModal] = useState(false);
@@ -15,16 +16,23 @@ export default function SettingScreen() {
   }
 
   return (
-    <div className="container  p-8 rounded-md bg-white gap-7 mx-auto w-[80%] grid lg:grid-cols-2 md:grid-cols-1">
-      <div>
-        <EditProfile />
-      </div>
-      <div>
-      <ChangePassword />
-        <div className="lg:mt-10 mt-5 ">
-          <img className="rounded-md w-full " src="../public/pic2.jpg" alt="" />
+    <>
+      <ToastContainer progressStyle={{ background: "blue" }} />
+
+      <div className="container rounded-md bg-white gap-7 mx-auto w-full grid lg:grid-cols-2 md:grid-cols-1">
+        <div>
+          <EditProfile />
         </div>
-        <div className="mt-[1.5rem]">
+        <div>
+          <ChangePassword />
+          <div className="lg:mt-10 mt-5 ">
+            <img
+              className="rounded-md w-full "
+              src="../public/pic2.jpg"
+              alt=""
+            />
+          </div>
+          <div className="mt-[1.5rem]">
             <AppButton
               bgColor="bg-red-500"
               hoverBgColor="bg-red-900"
@@ -40,18 +48,19 @@ export default function SettingScreen() {
               width="[100%]"
             />
           </div>
-      </div>      
-      <AppAlertModal
-        message="Are you sure you want to logout"
-        isLoading={false}
-        onClickOk={() => {
-          logout();
-        }}
-        openModal={openModal}
-        setOpenModal={() => {
-          setOpenModal(!openModal);
-        }}
-      />
-    </div>
+        </div>
+        <AppAlertModal
+          message="Are you sure you want to logout"
+          isLoading={false}
+          onClickOk={() => {
+            logout();
+          }}
+          openModal={openModal}
+          setOpenModal={() => {
+            setOpenModal(!openModal);
+          }}
+        />
+      </div>
+    </>
   );
 }

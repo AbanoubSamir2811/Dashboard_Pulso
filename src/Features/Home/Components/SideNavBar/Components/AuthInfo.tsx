@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react";
-import AuthHelper from "../../../../Auth/Logic/AuthHelper";
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "../../../../../Firebase/configs";
 
 export default function AuthInfo() {
   const [authData, setAuthData] = useState(null);
 
   useEffect(() => {
-    const fetchAuthData = async () => {
-      const data = await AuthHelper.getCurrentAuth();
-      setAuthData(data);
-    };
-
-    fetchAuthData();
+    let id = localStorage.getItem("id") ?? "";
+    var docRef = doc(db, "users", id);
+    onSnapshot(docRef, (doc) => {
+      setAuthData(doc.data());
+    });
   }, []);
 
   return (
