@@ -1,10 +1,10 @@
-import ReservationCard from "./ReservationCard";
+import ReservationListItems from "../../Reservations/Ui/Components/ReservationListItems";
 
 function Reservations() {
   return (
     <div className="grid grid-cols-2 gap-5">
-      <ReservationCard title={"Pendding Examination"} />
-      <ReservationCard title={"Finished Examination"} />
+      <ReservationListItems title={"Pendding Examination"} />
+      <ReservationListItems title={"Finished Examination"} />
     </div>
   );
 }
