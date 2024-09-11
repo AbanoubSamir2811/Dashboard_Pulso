@@ -36,13 +36,26 @@ function ReservationItem({
       </li>
 
       {reservation.status === resrvationsStatus.pending && (
-        <div className="flex justify-between">
-          <Button onClick={onClickFinished} color="success" pill>
-            Finished
-          </Button>
-          <Button onClick={onClickCanceled} color="failure" pill>
-            Canceled
-          </Button>
+        <div className="flex gap-4">
+          <div
+            onClick={onClickFinished}
+            className={`
+              cursor-pointer
+                bg-green-600
+               w-fit h-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
+          >
+            <p className="truncate text-sm font-medium text-white">Finished</p>
+          </div>
+
+          <div
+            onClick={onClickCanceled}
+            className={`
+              cursor-pointer
+                bg-red-700
+               w-fit h-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
+          >
+            <p className="truncate text-sm font-medium text-white">Canceled</p>
+          </div>
         </div>
       )}
     </div>

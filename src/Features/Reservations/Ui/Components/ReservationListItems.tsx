@@ -18,6 +18,7 @@ import { emitUpdateReservationStatue } from "../../Logic/ReservationsSlice";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PrescriptionModal } from "./PrescriptionModal";
+import helpersFunctions from "../../../../Core/Helpers/helpers_functions";
 
 function ReservationListItems({
   title,
@@ -36,13 +37,13 @@ function ReservationListItems({
     const fetchReservationsWithUser = async () => {
       const usersRef = collection(db, "users");
       const reservationRef = collection(db, "reservations");
-      //!order by created_at
 
       const q = query(
         reservationRef,
-        orderBy("created_at", "asc"),
+        orderBy("reservationDateTime", "desc"),
         where("doctor_id", "==", "kIP4KUPI6QPCpHrYvI5vp9S8b7E2"),
-        where("status", "==", status ?? resrvationsStatus.pending)
+        where("status", "==", status ?? resrvationsStatus.pending),
+        where("reservationDate", "==", helpersFunctions.getCurrentDate())
       );
       onSnapshot(q, async (querySnapshot) => {
         const data = await Promise.all(
