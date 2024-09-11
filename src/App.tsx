@@ -12,6 +12,9 @@ import IsNotAuthunticated from "./Features/Auth/IsNotAuthunticated";
 import DoctorProfile from "./Features/Doctors/Profile/DoctorProfile";
 import WorkingHoursScreen from "./Features/WorkingHours/Ui/WorkingHoursScreen";
 import ReservationsScreen from "./Features/Reservations/Ui/ReservationsScreen";
+import CreateBlogPage from "./Features/Blog/CreateBlogPage";
+import UpdateBlogPage from "./Features/Blog/UpdateBlogPage";
+import Blogs from "./Features/Blog/Blogs";
 
 function App() {
   return (
@@ -30,6 +33,9 @@ function App() {
             <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
             <Route path="/working_hours" element={<WorkingHoursScreen />} />
             <Route path="/reservations" element={<ReservationsScreen />} />
+            <Route path="/create" element={<CreateBlogPage />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/update" element={<UpdateBlogPage />} />
           </Route>
         </Route>
         <Route path="*" element={<p>Not Found </p>} />

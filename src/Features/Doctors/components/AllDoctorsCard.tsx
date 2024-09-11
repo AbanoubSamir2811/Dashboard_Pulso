@@ -7,12 +7,6 @@ function AllDoctorsCard({ title }: { title: string }) {
       <h5 className="font-semibold text-[1.2rem]">{title}</h5>
       <ul className="h-[100%] divide-y divide-gray-200 dark:divide-gray-700">
         <DoctorItem />
-        <DoctorItem />
-        <DoctorItem />
-        <DoctorItem />
-        <DoctorItem />
-        <DoctorItem />
-        <DoctorItem />
       </ul>
     </Card>
   );

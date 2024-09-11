@@ -10,6 +10,8 @@ export default function SideNavBarBtnsList() {
       <SideNavBarBtn target="working_hours" title={"Working hours"} />
       {/* <SideNavBarBtn target="Summary" title={"Summary"} />
       <SideNavBarBtn target="Accounts" title={"Accounts"} /> */}
+      <SideNavBarBtn target="create" title={"Add Blog"} />
+      <SideNavBarBtn target="blogs" title={"Blogs"} />
       <SideNavBarBtn target="setting" title={"Settings"} />
     </div>
   );

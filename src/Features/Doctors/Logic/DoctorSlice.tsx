@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { getDoctor } from "./DoctorService";
+import { DoctorsId, getDoctor } from "./DoctorService";
 
 export const emitDoctor = createAsyncThunk(
   "/doctor/getDoctor",
@@ -7,6 +7,14 @@ export const emitDoctor = createAsyncThunk(
     return await getDoctor({ values });
   }
 );
+
+export const emitDoctorsId = createAsyncThunk(
+  "/users/get_doctors",
+  async () => {
+    return DoctorsId();
+  }
+);
+
 
 export const authSlice = createSlice({
   name: "doctor",
@@ -23,6 +31,16 @@ export const authSlice = createSlice({
       console.log(action.error.message);
 
       throw new Error(action.error.message);
+    });builder.addCase(emitDoctorsId.pending, (state, action) => {
+      state.loading = true;
+    });
+    builder.addCase(emitDoctorsId.fulfilled, (state, action) => {
+      state.list = action.payload;
+      state.loading = false;
+    });
+    builder.addCase(emitDoctorsId.rejected, (state, action) => {
+      state.loading = false;
+      throw new Error(action.error.message ?? "");
     });
   },
   reducers: {},
