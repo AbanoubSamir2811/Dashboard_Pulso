@@ -37,19 +37,19 @@ export async function updateCurrentUserData({ values }) {
   let docRef = doc(db, "users", id);
   const userDoc = await getDoc(docRef);
   const currentData = userDoc.data();
-  const oldImageUrl = currentData?.image;
+  const oldImageUrl = currentData?.imageUrl;
 
-  if (values.image) {
+  if (values.imageUrl) {
     if (oldImageUrl) {
       const oldImageRef = ref(storage, oldImageUrl);
       try {
         await deleteObject(oldImageRef);
       } catch (error) {
-        throw error;
+        // throw error;
       }
     }
-    const newImageUrl = await uploadImageAndGetUrl(values.image, id);
-    values.image = newImageUrl;
+    const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, id);
+    values.imageUrl = newImageUrl;
   }
 
   console.log({ ...values });

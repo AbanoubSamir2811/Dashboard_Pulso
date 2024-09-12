@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import SelecteImg from "../SelecteImg";
 const schema = z.object({
   name: z.string().min(3, "Name must be at least 3 characters long"),
-  image: z
+  imageUrl: z
     .union([
       z.instanceof(File).refine((file) => file.size <= 5 * 1024 * 1024, {
         message: "Image size must be 5MB or less",
@@ -48,7 +48,7 @@ function EditProfile() {
   useEffect(() => {
     AuthHelper.getCurrentAuth().then((user) => {
       if (user) {
-        setSelectedImage(user.image);
+        setSelectedImage(user.imageUrl);
         setEmail(user.email);
         setValue("name", user.name);
         setValue("phone", user.phone);
@@ -79,16 +79,18 @@ function EditProfile() {
   const handleFileChange = (event) => {
     const file = event.target.files[0];
     if (file) {
-      setValue("image", file); // Set the image file in the form data
+      setValue("imageUrl", file);
       const imageUrl = URL.createObjectURL(file);
       setSelectedImage(imageUrl);
-      // Set the image URL in the form data
     }
   };
   return (
     <div>
       <h1 className="text-2xl mb-2">Edit Profile</h1>
-      <form onSubmit={handleSubmit(onSubmit)} className="border p-3 rounded-md">
+      <form
+        onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}
+        className="border p-3 rounded-md"
+      >
         <div className="w-full flex justify-center">
           <SelecteImg
             errors={errors}

@@ -19,7 +19,7 @@ export default function AuthInfo() {
         <div className="w-full flex items-center justify-center">
           <img
             className="object-cover w-full h-[8rem] rounded-[1rem]"
-            src={authData?.image}
+            src={authData?.imageUrl}
           />
         </div>
         <p className="text-[1.5rem] font-bold">{authData?.name}</p>

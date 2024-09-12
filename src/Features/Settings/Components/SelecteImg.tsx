@@ -19,7 +19,7 @@ export default function SelectImg({ selectedImage, handleFileChange, errors }) {
           alt="Selected"
           className="w-full h-full object-cover"
         />
-      ) : errors.image ? (
+      ) : errors.imageUrl ? (
         <div className="w-fit h-fit text-red-600">{errors.image.message}</div>
       ) : (
         <span className="text-blue-400 underline text-[.8rem]">
