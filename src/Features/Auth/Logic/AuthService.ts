@@ -1,6 +1,9 @@
 import {
   createUserWithEmailAndPassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
+  updatePassword,
 } from "firebase/auth";
 import { auth, db, storage } from "../../../Firebase/configs";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
@@ -57,4 +60,21 @@ export async function uploadImageAndGetUrl(imageFile, userId) {
   const imageRef = ref(storage, `users/${userId}/${imageFile.name}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
+}
+export async function updatePasswordFunction({ values }) {
+  const user = auth.currentUser;
+  if (user) {
+    try {
+      const credential = EmailAuthProvider.credential(
+        user.email,
+        values.oldpass
+      );
+      await reauthenticateWithCredential(user, credential);
+      await updatePassword(user, values.newpass);
+    } catch (error) {
+      throw new Error(error);
+    }
+  } else {
+    throw new Error("User not found");
+  }
 }

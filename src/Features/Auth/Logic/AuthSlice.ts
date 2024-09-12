@@ -1,5 +1,10 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { login, register, updateCurrentUserData } from "./AuthService";
+import {
+  login,
+  register,
+  updateCurrentUserData,
+  updatePasswordFunction,
+} from "./AuthService";
 
 export const emitRegister = createAsyncThunk(
   "/auth/register",
@@ -14,6 +19,12 @@ export const emitUpdateCurrentUserData = createAsyncThunk(
   "/auth/updateCurrentUserData",
   async (values) => {
     return await updateCurrentUserData({ values });
+  }
+);
+export const emitUpdatePasswordFunction = createAsyncThunk(
+  "/auth/updatePasswordFunction",
+  async (values) => {
+    return await updatePasswordFunction({ values });
   }
 );
 
@@ -55,6 +66,15 @@ export const authSlice = createSlice({
       (_state, action) => {}
     );
     builder.addCase(emitUpdateCurrentUserData.rejected, (_state, action) => {
+      throw new Error(action.error.message);
+    });
+    //! emitUpdatePasswordFunction
+    builder.addCase(emitUpdatePasswordFunction.pending, (_state, action) => {});
+    builder.addCase(
+      emitUpdatePasswordFunction.fulfilled,
+      (_state, action) => {}
+    );
+    builder.addCase(emitUpdatePasswordFunction.rejected, (_state, action) => {
       throw new Error(action.error.message);
     });
   },
