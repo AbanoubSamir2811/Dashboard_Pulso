@@ -42,7 +42,7 @@ function ReservationListItems({
 
       const q = query(
         reservationRef,
-        orderBy("reservationDateTime", "desc"),
+        orderBy("reservationDateTime", "asc"),
         where("doctor_id", "==", doctorId),
         where("status", "==", status ?? resrvationsStatus.pending),
         where("reservationDate", "==", helpersFunctions.getCurrentDate())

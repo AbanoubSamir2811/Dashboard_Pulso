@@ -37,7 +37,7 @@ function AllReservationsList({}: {}) {
       let q = query(
         reservationRef,
         where("doctor_id", "==", doctorId),
-        orderBy("reservationDateTime", "desc")
+        orderBy("reservationDateTime", "asc")
       );
       if (status) {
         q = query(q, where("status", "==", status));
