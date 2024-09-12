@@ -49,6 +49,7 @@ export async function updateBlog({ values }) {
   await updateDoc(blogRef, {
     title: values.title,
     content: values.content,
+    imageUrl: values.imageUrl
   });
 }
 

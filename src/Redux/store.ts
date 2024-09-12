@@ -7,6 +7,8 @@ import authReducer from "../features/Auth/Logic/AuthSlice";
 import doctorReducer from "../features/Doctors/Logic/DoctorSlice";
 import departmentReducer from "../features/Departments/Logic/DepartmentSlice";
 import blogReducer from "../features/Blog/Logic/BlogSlice";
+import DepartmentReducer from "../Features/Dashboard/departmentsSlice"
+import selectedDepartmentSlice  from "../Features/Dashboard/getSelectedDepartmentsSlice";
 export const store = configureStore({
   reducer: {
     auth: authReducer,
@@ -14,6 +16,8 @@ export const store = configureStore({
     department: departmentReducer,
     workingHours: workingHoursReducer,
     blog: blogReducer,
+    AllDepartment: DepartmentReducer,
+    selectedDepartment: selectedDepartmentSlice
   },
 });
 

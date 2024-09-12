@@ -41,7 +41,7 @@ export default function CreateBlogPage() {
     console.log(data);
     try {
       await dispatch(emitCreateBlog(data));
-      navigate("/");
+      navigate("/blogs");
     } catch (e) {
       setError("root", {
         message: `${e}`,
@@ -62,8 +62,7 @@ export default function CreateBlogPage() {
       <form
         onSubmit={handleSubmit(onSubmit,(e)=>console.log(e))
         }
-        className="flex flex-col gap-[1.5rem]"
-      >
+        className="flex flex-col gap-[1.5rem]">
         <SelecteImg
             errors={errors}
             selectedImage={selectedImage}

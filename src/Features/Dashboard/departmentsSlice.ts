@@ -1,16 +1,11 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import {
-  deleteBlog,
-  getBlogs,
-  getSearchedBlogs,
-  updateBlog,
-  register,
-} from "../Logic/BlogService";
+import { deleteDepartment, getDepartments, getSelectedDepartments, storeDepartments, updateDepartment } from "./departmentservice";
 
-export const emitCreateBlog = createAsyncThunk(
+
+export const emitCreateDepartment = createAsyncThunk(
   "blog/create",
   async (values) => {
-    return await register({ values });
+    return await storeDepartments({ values });
   }
 );
 
@@ -21,21 +16,22 @@ export const emitSearchBlog = createAsyncThunk("blog/search", async (title) => {
 export const emitUpdateBlog = createAsyncThunk(
   "blog/update",
   async (values) => {
-    return await updateBlog({ values });
+    return await updateDepartment({ values });
   }
 );
 export const emitDeleteBlog = createAsyncThunk("blog/delete", async (id) => {
-  return await deleteBlog(id);
+  return await deleteDepartment(id);
 });
 
-export const emitGetBlogs = createAsyncThunk("blog/blogs", async () => {
-  return await getBlogs();
+export const emitGetBlogs = createAsyncThunk("department/departments", async () => {
+  return await getDepartments();
 });
 
-export const blogSlice = createSlice({
-  name: "blog",
+
+export const departmentSlice = createSlice({
+  name: "department",
   initialState: {
-    blogsList: [],
+    departmentsList: [],
     loading: false,
   },
   extraReducers: (builder) => {
@@ -51,8 +47,8 @@ export const blogSlice = createSlice({
       throw new Error(action.error.message);
     });
     //! =====================
-    builder.addCase(emitCreateBlog.fulfilled, (state, action) => {});
-    builder.addCase(emitCreateBlog.rejected, (state, action) => {
+    builder.addCase(emitCreateDepartment.fulfilled, (state, action) => {});
+    builder.addCase(emitCreateDepartment.rejected, (state, action) => {
       console.log(action.error.message)
       throw new Error(action.error.message);
     });
@@ -61,18 +57,18 @@ export const blogSlice = createSlice({
     builder.addCase(emitUpdateBlog.rejected, (state, action) => {
       throw new Error(action.error.message);
     });
-    //! =====================
-    builder.addCase(emitSearchBlog.fulfilled, (state, action) => {
-      const snapshot = action.payload;
-      const dataList = snapshot.docs.map((doc) => {
-        return { ...doc.data(), id: doc.id };
-      });
-      state.blogsList = dataList;
-      state.loading = false;
-    });
-    builder.addCase(emitSearchBlog.rejected, (state, action) => {
-      throw new Error(action.error.message);
-    });
+    // //! =====================
+    // builder.addCase(emitSearchBlog.fulfilled, (state, action) => {
+    //   const snapshot = action.payload;
+    //   const dataList = snapshot.docs.map((doc) => {
+    //     return { ...doc.data(), id: doc.id };
+    //   });
+    //   state.departmentsList = dataList;
+    //   state.loading = false;
+    // });
+    // builder.addCase(emitSearchBlog.rejected, (state, action) => {
+    //   throw new Error(action.error.message);
+    // });
     //! =====================
     builder.addCase(emitGetBlogs.pending, (state, action) => {
       state.loading = true;
@@ -83,15 +79,32 @@ export const blogSlice = createSlice({
       const dataList = snapshot.docs.map((doc) => {
         return { ...doc.data(), id: doc.id };
       });
-      state.blogsList = dataList;
+      state.departmentsList = dataList;
       state.loading = false;
     });
     builder.addCase(emitGetBlogs.rejected, (state, action) => {
       state.loading = false;
       throw new Error(action.error.message);
     });
+
+// //! =====================
+//   builder.addCase(emitGetSelectedDepartments.pending, (state, action) => {
+//     state.loading = true;
+//   });
+
+//   builder.addCase(emitGetSelectedDepartments.fulfilled, (state, action) => {
+//     const snapshot = action.payload;
+//     const dataList = snapshot.docs.map((doc) => {
+//       return { ...doc.data(), id: doc.id };
+//     });
+//     state.departmentsList = dataList;
+//     state.loading = false;
+//   });
+//   builder.addCase(emitGetSelectedDepartments.rejected, (state, action) => {
+//     state.loading = false;
+//     throw new Error(action.error.message);
+//   });
   },
   reducers: {},
-});
-
-export default blogSlice.reducer;
+  });
+export default departmentSlice.reducer;
