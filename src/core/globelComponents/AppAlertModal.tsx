@@ -10,7 +10,12 @@ export function AppAlertModal({
 }) {
   return (
     <>
-      <Modal show={openModal} size="md" onClose={() => setOpenModal()} popup>
+      <Modal
+        show={openModal}
+        size="md"
+        onClose={() => setOpenModal(false)}
+        popup
+      >
         <Modal.Header />
         <Modal.Body>
           <div className="text-center">
@@ -23,7 +28,7 @@ export function AppAlertModal({
               <Button color="failure" onClick={() => onClickOk()}>
                 {"Yes, I'm sure"}
               </Button>
-              <Button color="gray" onClick={() => setOpenModal()}>
+              <Button color="gray" onClick={() => setOpenModal(false)}>
                 No, cancel
               </Button>
             </div>
