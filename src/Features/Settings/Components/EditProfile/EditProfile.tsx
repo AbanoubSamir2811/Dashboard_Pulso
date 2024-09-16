@@ -9,6 +9,8 @@ import { useEffect, useState } from "react";
 import AuthHelper from "../../../Auth/Logic/AuthHelper";
 import { toast } from "react-toastify";
 import SelecteImg from "../SelecteImg";
+import { useNavigate } from "react-router-dom";
+import { updateCurrentUserData } from "../../../Auth/Logic/AuthService";
 const schema = z.object({
   name: z.string().min(3, "Name must be at least 3 characters long"),
   imageUrl: z
@@ -35,6 +37,7 @@ function EditProfile() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const dispatch = useDispatch();
   const [email, setEmail] = useState("");
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -62,11 +65,13 @@ function EditProfile() {
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     try {
-      let response = await dispatch(emitUpdateCurrentUserData(data));
+      console.log(data)
+      const response = updateCurrentUserData(data);
       if (response.error) {
         toast.error(response.error);
       } else {
         toast.success("Profile Updated Successfully");
+        navigate("/");
       }
     } catch (e) {
       toast.error(e);

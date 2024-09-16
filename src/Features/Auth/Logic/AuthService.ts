@@ -38,7 +38,7 @@ export async function updateCurrentUserData({ values }) {
   const userDoc = await getDoc(docRef);
   const currentData = userDoc.data();
   const oldImageUrl = currentData?.imageUrl;
-
+  console.log(values)
   if (values.imageUrl) {
     if (oldImageUrl) {
       const oldImageRef = ref(storage, oldImageUrl);
@@ -48,7 +48,7 @@ export async function updateCurrentUserData({ values }) {
         // throw error;
       }
     }
-    const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, id);
+    const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, localStorage.getItem("id"));
     values.imageUrl = newImageUrl;
   }
 
