@@ -19,12 +19,13 @@ import { getStorage } from "firebase/storage";
 //   measurementId: "G-2M0NY52GF4",
 // };
 const firebaseConfig = {
-  apiKey: "AIzaSyD3TvY3WKEGnPmbMW72KO7ACHJj4YVaiwE",
-  authDomain: "healthy-app-86165.firebaseapp.com",
-  projectId: "healthy-app-86165",
-  storageBucket: "healthy-app-86165.appspot.com",
-  messagingSenderId: "711340199561",
-  appId: "1:711340199561:web:7f54cea965ad5427364058"
+  apiKey: "AIzaSyA1d6S3oFRemJb5C33Nmjb3DdCGHFuJ53E",
+  authDomain: "pulso-app-98458.firebaseapp.com",
+  projectId: "pulso-app-98458",
+  storageBucket: "pulso-app-98458.appspot.com",
+  messagingSenderId: "1014266849135",
+  appId: "1:1014266849135:web:307d01b6c99cfa1eea2a9a",
+  measurementId: "G-2M0NY52GF4",
 };
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
