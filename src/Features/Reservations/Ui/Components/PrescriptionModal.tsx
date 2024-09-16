@@ -88,7 +88,7 @@ export function PrescriptionModal({
     }
     const prescriptionData = {
       reservation_id: selectedReservation.id,
-      center_id: selectedReservation.center_id,
+      // center_id: selectedReservation.center_id,
       doctor_id: selectedReservation.doctor_id,
       patient_id: selectedReservation.patient_id,
       description: diagnosis,

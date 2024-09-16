@@ -28,7 +28,7 @@ function App() {
         <Route element={<IsAuthinticated />}>
           <Route element={<HomeScreen />}>
             <Route path="/" element={<DashboardScreen />} />
-            <Route path="/departments" element={<DepartmentScreen />} />
+            <Route path="/departments" element={<Departiments />} />
             <Route path="/doctors" element={<DoctorsScreen />} />
             <Route path="/setting" element={<SettingScreen />} />
             <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
@@ -37,7 +37,7 @@ function App() {
             <Route path="/create" element={<CreateBlogPage />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/update" element={<UpdateBlogPage />} />
-            <Route path="/department" element={<Departiments />} />
+            {/* <Route path="/department" element={<Departiments />} /> */}
           </Route>
         </Route>
         <Route path="*" element={<p>Not Found </p>} />

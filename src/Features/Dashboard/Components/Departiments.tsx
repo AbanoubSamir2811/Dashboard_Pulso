@@ -1,57 +1,147 @@
-import { doc, setDoc, collection, getDoc, query, where, getDocs } from "firebase/firestore";
+// import { doc, setDoc, collection, getDoc, query, where, getDocs, deleteDoc } from "firebase/firestore";
+// import { db } from "../../../Firebase/configs";
+// import { useDispatch, useSelector } from "react-redux";
+// import { useEffect, useState } from "react";
+// import { emitGetBlogs } from "../departmentsSlice";
+// import { emitGetSelectedDepartments } from "../getSelectedDepartmentsSlice";
+
+// function Departiments() {
+//   const dispatch = useDispatch();
+//   const departments = useSelector((state) => state.AllDepartment.departmentsList);
+//   const selectedDepartments = useSelector((state) => state.selectedDepartment.selectedDepartmentsList);
+//   const [getDepartments, setGetDepartments] = useState([]);
+//   useEffect(()=>{
+//     dispatch(emitGetSelectedDepartments());
+//     dispatch(emitGetBlogs());
+
+//   },[]);
+
+
+// async function handleChange(event) {
+//   const isChecked = event.target.checked;
+//   const name = event.target.name; // Get the name attribute of the checkbox
+//   const id = event.target.id; // Get the name attribute of the checkbox
+//   const docRef = doc(db, 'users', localStorage.getItem("id"));
+//   const subCollectionRef = collection(docRef, "departments");
+
+//   // Add a document to the subcollection
+ 
+//   // await setDoc(doc(subCollectionRef, id), {
+//   //   isChecked: isChecked,
+//   //   name: name,
+//   //   departmentId: id,
+//   // })
+//   //   .then(() => {
+//   //     console.log('Data sent to Firebase successfully!');
+//   //   })
+//   //   .catch((error) => {
+//   //     console.error('Error sending data to Firebase:', error);
+//   //   });
+
+//   if (isChecked){
+//     await setDoc(doc(subCollectionRef, id), {
+//       isChecked: true,
+//       department: name,
+//       id : id
+//     })
+//       .then(() => {
+//         console.log('Data sent to Firebase successfully!');
+//       })
+//       .catch((error) => {
+//         console.error('Error sending data to Firebase:', error);
+//       });
+//     }else{
+//       deleteDoc(doc(subCollectionRef, id))
+//         .then(() => {
+//           console.log("Document deleted successfully!");
+//       })
+//         .catch((error) => {
+//           console.error("Error deleting document:", error);
+//       });
+//     }
+// }
+//   return (
+//     <div>
+//       {departments.map((department)=> (
+//         <div>
+//           <input type="checkbox" id={department?.id} name={department?.department} checked={department.isChecked} onChange={handleChange} />
+//           <label htmlFor={department?.id} >{department?.department}</label>
+//         </div>)
+      
+//       )}
+//     </div>
+//   )
+// }
+
+// export default Departiments
+
+
+
+import { doc, setDoc, collection, getDoc, query, where, getDocs, deleteDoc } from "firebase/firestore";
 import { db } from "../../../Firebase/configs";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { emitGetBlogs } from "../departmentsSlice";
 import { emitGetSelectedDepartments } from "../getSelectedDepartmentsSlice";
 
-function Departiments() {
+function Departments() {
   const dispatch = useDispatch();
   const departments = useSelector((state) => state.AllDepartment.departmentsList);
   const selectedDepartments = useSelector((state) => state.selectedDepartment.selectedDepartmentsList);
   const [getDepartments, setGetDepartments] = useState([]);
-  useEffect(()=>{
+
+  useEffect(() => {
     dispatch(emitGetSelectedDepartments());
-    setGetDepartments(selectedDepartments) ;
     dispatch(emitGetBlogs());
-  },[]);
+  }, [selectedDepartments]);
 
+  async function handleChange(event) {
+    const isChecked = event.target.checked;
+    const name = event.target.name; // Get the name attribute of the checkbox
+    const id = event.target.id; // Get the name attribute of the checkbox
 
-async function handleChange(event) {
-  const isChecked = event.target.checked;
-  const name = event.target.name; // Get the name attribute of the checkbox
-  const id = event.target.id; // Get the name attribute of the checkbox
+    const docRef = doc(db, "users", localStorage.getItem("id"));
+    const subCollectionRef = collection(docRef, "departments");
 
-  const docRef = doc(db, 'users', localStorage.getItem("id"));
-  const subCollectionRef = collection(docRef, "departments");
+    // Find the corresponding department in `selectedDepartments` based on `id`
+    const foundDepartment = selectedDepartments.find((dept) => dept.id === id);
+    const departmentData = foundDepartment ? { ...foundDepartment, isChecked } : { id, name, isChecked };
 
-  // Add a document to the subcollection
- 
-  await setDoc(doc(subCollectionRef, id), {
-    isChecked: isChecked,
-    name: name,
-    departmentId: id,
-  })
-    .then(() => {
-      console.log('Data sent to Firebase successfully!');
-    })
-    .catch((error) => {
-      console.error('Error sending data to Firebase:', error);
-    });
-}
+    // Update the document in the subcollection
+    await setDoc(doc(subCollectionRef, id), departmentData)
+      .then(() => {
+        console.log("Data sent to Firebase successfully!");
+      })
+      .catch((error) => {
+        console.error("Error sending data to Firebase:", error);
+      });
+  }
+
   return (
     <div>
-      {departments.map((department, index)=>(
-        <div>
-          <input type="checkbox" id={department.id} name={department.department} checked={false}  onChange={handleChange} />
-          <label htmlFor={department.id} >{department.department}</label>
+      {departments.map((department) => (
+        <div key={department.id}> {/* Add a key for better performance */}
+          <input
+            type="checkbox"
+            id={department.id}
+            name={department.department}
+            checked={
+              // Check for `isChecked` in both `selectedDepartments` and `department`
+              selectedDepartments.some((dept) => dept.id === department.id)
+                ? selectedDepartments.find((dept) => dept.id === department.id).isChecked
+                : department.isChecked || false // Default to false if not found in `selectedDepartments`
+            }
+            onChange={handleChange}
+          />
+          <label htmlFor={department.id}>{department.department}</label>
         </div>
       ))}
     </div>
-  )
+  );
 }
 
-export default Departiments 
+export default Departments;
+
 
 // import { doc, setDoc, collection, getDoc, query, where, getDocs } from "firebase/firestore";
 // import { db } from "../../../Firebase/configs";
