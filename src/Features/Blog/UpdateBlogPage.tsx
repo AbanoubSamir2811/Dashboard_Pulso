@@ -62,7 +62,7 @@ export default function UpdateBlogPage() {
 
   async function deleteTheBlog() {
     try {
-      await dispatch(emitDeleteBlog(blog.id));
+      dispatch(emitDeleteBlog(blog.id));
       setOpenModal(!openModal);
       navigate("/");
     } catch (e) {
