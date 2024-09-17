@@ -5,20 +5,33 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { emitDeleteBlog, emitUpdateBlog } from "./Logic/BlogSlice";
 import { useState } from "react";
 import { AppAlertModal } from "./Components/AppAlertModal";
+import SelecteImg from "./SelecteImg";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
-type FormFields = {
-  title: string;
-  content: string;
-};
+const schema = z
+  .object({
+    title: z.string().min(1, "Username is required"),
+    image: z
+      .instanceof(File, { message: "please select an image" })
+      .refine((file) => file.size <= 5 * 1024 * 1024, {
+        message: "Image size must be 5MB or less",
+      })
+      .nullable(),
+      content: z.string().min(1, "Info is required"),
+      centerId:z.string()
+  })
+type FormFields = z.infer<typeof schema>;
 
 export default function UpdateBlogPage() {
   const [openModal, setOpenModal] = useState(false);
   const isLoading = useSelector((state) => state.blog.loading);
+  const location = useLocation();
+  const blog = location.state;
+  const [selectedImage, setSelectedImage] = useState<string | null>(blog.imageUrl);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
-  const blog = location.state;
   if (!blog) {
     return <div>No blog data available.</div>;
   }
@@ -26,18 +39,20 @@ export default function UpdateBlogPage() {
     register,
     handleSubmit,
     setError,
+    setValue,
     formState: { errors, isSubmitting },
-  } = useForm<FormFields>({
-    defaultValues: {
-      title: blog.title,
-      content: blog.content,
-    },
+  }  = useForm<FormFields>({
+      defaultValues: {
+        title: blog.title,
+        content: blog.content,
+        image: blog.imageUrl,
+      },
   });
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     console.log(data);
     try {
-      dispatch(emitUpdateBlog({ ...data, id: blog.id, centerId: blog.centerId }));
-      navigate("/");
+      dispatch(emitUpdateBlog({ ...data, id: blog.id, centerId: blog.centerId, imageUrl: selectedImage }));
+      navigate("/blogs");
     } catch (e) {
       setError("root", {
         message: `${e}`,
@@ -57,12 +72,30 @@ export default function UpdateBlogPage() {
     }
   }
 
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setValue("image", file); // Set the image file in the form data
+      const imageUrl = URL.createObjectURL(file);
+      setSelectedImage(imageUrl);
+      // Set the image URL in the form data
+    }
+  };
+
   return (
     <div className="w-[50%] mx-auto my-auto mt-[2rem] ">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-[1.5rem]"
       >
+         <SelecteImg
+            errors={errors}
+            selectedImage={blog.image? blog.image : selectedImage}
+            handleFileChange={handleFileChange}
+            {...register("image", {
+              required: true,
+            })}
+          />
         <div className="mx-auto w-[100%]">
           <Textarea
             {...register("title", {

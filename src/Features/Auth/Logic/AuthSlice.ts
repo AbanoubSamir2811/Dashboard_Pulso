@@ -1,5 +1,10 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { login, register } from "./AuthService";
+import {
+  login,
+  register,
+  updateCurrentUserData,
+  updatePasswordFunction,
+} from "./AuthService";
 
 export const emitRegister = createAsyncThunk(
   "/auth/register",
@@ -10,6 +15,18 @@ export const emitRegister = createAsyncThunk(
 export const emitLogin = createAsyncThunk("/auth/login", async (values) => {
   return await login({ values });
 });
+export const emitUpdateCurrentUserData = createAsyncThunk(
+  "/auth/updateCurrentUserData",
+  async (values) => {
+    return await updateCurrentUserData({ values });
+  }
+);
+export const emitUpdatePasswordFunction = createAsyncThunk(
+  "/auth/updatePasswordFunction",
+  async (values) => {
+    return await updatePasswordFunction({ values });
+  }
+);
 
 export const authSlice = createSlice({
   name: "auth",
@@ -41,7 +58,27 @@ export const authSlice = createSlice({
     builder.addCase(emitLogin.rejected, (_state, action) => {
       throw new Error(action.error.message);
     });
+
+    //! update current user data
+    builder.addCase(emitUpdateCurrentUserData.pending, (_state, action) => {});
+    builder.addCase(
+      emitUpdateCurrentUserData.fulfilled,
+      (_state, action) => {}
+    );
+    builder.addCase(emitUpdateCurrentUserData.rejected, (_state, action) => {
+      throw new Error(action.error.message);
+    });
+    //! emitUpdatePasswordFunction
+    builder.addCase(emitUpdatePasswordFunction.pending, (_state, action) => {});
+    builder.addCase(
+      emitUpdatePasswordFunction.fulfilled,
+      (_state, action) => {}
+    );
+    builder.addCase(emitUpdatePasswordFunction.rejected, (_state, action) => {
+      throw new Error(action.error.message);
+    });
   },
+
   reducers: {},
 });
 export default authSlice.reducer;

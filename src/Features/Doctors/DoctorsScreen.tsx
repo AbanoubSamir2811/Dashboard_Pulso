@@ -64,10 +64,10 @@ function DoctorsScreen() {
               navigate(`/doctor_profile/${10}`, { state: { id: "1" } });
             }}
             name={searchedDoctor?.name}
-            info={searchedDoctor?.info}
-            img={searchedDoctor?.image}
+            img={searchedDoctor?.imageUrl}
             id={searchedDoctor?.id}
             centerid={searchedDoctor?.centerId}
+            email={searchedDoctor?.email}
           />
         )}
         <AllDoctorsCard title="Our Doctors" />

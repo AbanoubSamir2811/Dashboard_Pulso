@@ -23,7 +23,7 @@ export async function register({ values }) {
 }
 
 export async function uploadImageAndGetUrl(imageFile) {
-  const imageRef = ref(storage, `users/${ localStorage.getItem('id')}`);
+  const imageRef = ref(storage, `blogs/${ localStorage.getItem('id')}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
 }
@@ -49,6 +49,7 @@ export async function updateBlog({ values }) {
   await updateDoc(blogRef, {
     title: values.title,
     content: values.content,
+    imageUrl: values.imageUrl
   });
 }
 

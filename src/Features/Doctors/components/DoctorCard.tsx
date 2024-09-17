@@ -7,14 +7,14 @@ import { useEffect, useState } from "react";
 
 function DoctorCard({
   name,
-  info,
+  email,
   img,
   id,
   centerid,
   onClick,
 }: {
   name: string;
-  info: string;
+  email: string;
   img: string;
   id: string;
   centerid: string;
@@ -47,15 +47,15 @@ function DoctorCard({
       <div className="shadow-lg h-fit w-[60%] rounded-[2rem] flex flex-col p-[2rem] gap-[2rem]  border-[.1rem] hover:translate-y-[-.4rem] hover:transition duration-75">
         <div>
           <p className="text-[1.5rem] font-bold">{name?.toUpperCase()}</p>
-          {/* <p>{subTitle}</p> */}
+          <p>{email}</p>
         </div>
         <img
-          className="rounded-[2rem] w-[100%] h-[40vh] object-cover mx-auto"
+          className="rounded-[2rem] w-[100%] h-[52vh] object-cover mx-auto"
           src={img}
           alt=""
         />
         <AppDivider />
-        <div>{info}</div>
+        {/* <div>{info}</div> */}
         <div className="flex justify-between items-center">
           <div className="flex gap-2 ">
             <p

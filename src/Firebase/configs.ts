@@ -9,16 +9,24 @@ import { getStorage } from "firebase/storage";
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// const firebaseConfig = {
+//   apiKey: "AIzaSyA1d6S3oFRemJb5C33Nmjb3DdCGHFuJ53E",
+//   authDomain: "pulso-app-98458.firebaseapp.com",
+//   projectId: "pulso-app-98458",
+//   storageBucket: "pulso-app-98458.appspot.com",
+//   messagingSenderId: "1014266849135",
+//   appId: "1:1014266849135:web:307d01b6c99cfa1eea2a9a",
+//   measurementId: "G-2M0NY52GF4",
+// };
 const firebaseConfig = {
-  apiKey: "AIzaSyC93qopqtFv0RpCMUSWn_rKQ9DWajU-Rlg",
-  authDomain: "healthify-app-79958.firebaseapp.com",
-  projectId: "healthify-app-79958",
-  storageBucket: "healthify-app-79958.appspot.com",
-  messagingSenderId: "953261019730",
-  appId: "1:953261019730:web:e18fb74b62ba927cfd058b",
-  measurementId: "G-LNM4JFT2TW",
+  apiKey: "AIzaSyA1d6S3oFRemJb5C33Nmjb3DdCGHFuJ53E",
+  authDomain: "pulso-app-98458.firebaseapp.com",
+  projectId: "pulso-app-98458",
+  storageBucket: "pulso-app-98458.appspot.com",
+  messagingSenderId: "1014266849135",
+  appId: "1:1014266849135:web:307d01b6c99cfa1eea2a9a",
+  measurementId: "G-2M0NY52GF4",
 };
-
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
