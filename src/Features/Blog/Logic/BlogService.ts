@@ -23,7 +23,7 @@ export async function register({ values }) {
 }
 
 export async function uploadImageAndGetUrl(imageFile) {
-  const imageRef = ref(storage, `blogs/${ localStorage.getItem('id')}`);
+  const imageRef = ref(storage, `blogs/${ localStorage.getItem('id')! + Math.random()}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
 }
