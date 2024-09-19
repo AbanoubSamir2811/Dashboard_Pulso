@@ -5,14 +5,14 @@ import { db } from "../../../Firebase/configs";
 import AppDivider from "../../../Core/globelComponents/AppDivider";
 
 function DoctorItem() {
-  let [doctors, setDoctors]=useState([]);
+  let [doctors, setDoctors] = useState([]);
   useEffect(() => {
     const usersRef = collection(db, "users");
     const q = query(
       usersRef,
       where("centerId", "==", localStorage.getItem("id"))
     );
-    
+
     new Promise((resolve, reject) => {
       const unsubscribe = onSnapshot(
         q,
@@ -20,16 +20,14 @@ function DoctorItem() {
           const departments = querySnapshot.docs.map((doc) => ({
             id: doc.id,
             ...doc.data(),
-            
           }));
           resolve(setDoctors(departments)); // Resolve the promise with the current list
-          
         },
         (error) => reject(error) // Reject the promise if there's an error
       );
       return unsubscribe;
     });
-},[])
+  }, []);
   return (
     <div>
       {doctors.map((doctor, index)=><li className="py-3 sm:py-4" key={index}>

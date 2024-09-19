@@ -53,6 +53,7 @@ export async function updateBlog({ values }) {
     title: values.title,
     content: values.content,
     imageUrl: imageUrl
+    
   });
 }
 

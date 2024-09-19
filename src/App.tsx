@@ -16,9 +16,15 @@ import CreateBlogPage from "./Features/Blog/CreateBlogPage";
 import UpdateBlogPage from "./Features/Blog/UpdateBlogPage";
 import Blogs from "./Features/Blog/Blogs";
 import Departiments from "./Features/Dashboard/Components/Departiments";
+import { useEffect, useState } from "react";
+import AuthHelper from "./Features/Auth/Logic/AuthHelper";
+import IsCenter from "./Features/Auth/IsCenter";
+import IsDoctor from "./Features/Auth/IsDoctor";
 
 
 function App() {
+ 
+
   return (
     <>
       <Routes>
@@ -29,15 +35,21 @@ function App() {
         <Route element={<IsAuthinticated />}>
           <Route element={<HomeScreen />}>
             <Route path="/" element={<DashboardScreen />} />
-            <Route path="/departments" element={<Departiments />} />
-            <Route path="/doctors" element={<DoctorsScreen />} />
             <Route path="/setting" element={<SettingScreen />} />
-            <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
-            <Route path="/working_hours" element={<WorkingHoursScreen />} />
             <Route path="/reservations" element={<ReservationsScreen />} />
-            <Route path="/create" element={<CreateBlogPage />} />
-            <Route path="/blogs" element={<Blogs />} />
-            <Route path="/update" element={<UpdateBlogPage />} />
+
+            <Route element={<IsCenter />}>
+              <Route path="/blogs" element={<Blogs />} />
+              <Route path="/update" element={<UpdateBlogPage />} />
+              <Route path="/create" element={<CreateBlogPage />} />          
+              <Route path="/departments" element={<Departiments />} />
+              <Route path="/doctors" element={<DoctorsScreen />} />
+            </Route>  
+
+            <Route element={<IsDoctor />}>
+              <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
+            </Route>
+            {/* <Route path="/working_hours" element={<WorkingHoursScreen />} /> */}
             {/* <Route path="/department" element={<Departiments />} /> */}
           </Route>
         </Route>

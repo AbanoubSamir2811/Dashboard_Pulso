@@ -84,6 +84,7 @@ export function PrescriptionModal({
     isLoading(true);
     if (!diagnosis) {
       toast.error("Please enter diagnosis.");
+      isLoading(false);
       return;
     }
     const prescriptionData = {
@@ -95,6 +96,7 @@ export function PrescriptionModal({
       laboratories: laboratories,
       medicines: medicines,
       rays: rays,
+      created_at: new Date(Date.now()),
     };
 
     try {

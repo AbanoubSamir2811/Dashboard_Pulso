@@ -64,21 +64,9 @@ function EditProfile() {
   }, []);
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
-    try {
-      console.log(data)
-      const response = updateCurrentUserData(data);
-      if (response.error) {
-        toast.error(response.error);
-      } else {
-        toast.success("Profile Updated Successfully");
-        navigate("/");
-      }
-    } catch (e) {
-      toast.error(e);
-      setError("root", {
-        message: `${e}`,
-      });
-    }
+    console.log(data);
+    dispatch(emitUpdateCurrentUserData({ ...data, id: data.id, imageUrl: selectedImage, info: data.info, phone: data.phone, examination_time_range:data.examination_time_range, name: data.name}));
+    navigate("/");
   };
 
   const handleFileChange = (event) => {

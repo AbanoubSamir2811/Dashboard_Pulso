@@ -6,10 +6,12 @@ function AllReservationsItem({
   reservation,
   onClickFinished,
   onClickCanceled,
+  isFirst,
 }: {
   onClickFinished: VoidFunction;
   onClickCanceled: VoidFunction;
   reservation: any;
+  isFirst: boolean;
 }) {
   const user = reservation.user;
   return (
@@ -18,13 +20,13 @@ function AllReservationsItem({
         <div>
           <div className="flex items-center space-x-4">
             <div className="shrink-0">
-              <img
-                alt=""
-                height="32"
-                src={cover}
-                width="32"
-                className="rounded-full"
-              />
+              {user.image && (
+                <img
+                  alt=""
+                  src={user.image}
+                  className="rounded-full h-[3rem] w-[3rem]  object-cover"
+                />
+              )}
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-gray-900 dark:text-white">
@@ -56,33 +58,37 @@ function AllReservationsItem({
         </div>
       </li>
 
-      {reservation.status === resrvationsStatus.pending && (
-        <div className="flex gap-4">
-          {reservation.reservationDate.toString() ==
-            helpersFunctions.getCurrentDate().toString() && (
-            <div
-              onClick={onClickFinished}
-              className={`
+      {localStorage.getItem("role") == "doctor" &&
+        isFirst &&
+        reservation.status === resrvationsStatus.pending && (
+          <div className="flex gap-4">
+            {reservation.reservationDate.toString() ==
+              helpersFunctions.getCurrentDate().toString() && (
+              <div
+                onClick={onClickFinished}
+                className={`
               cursor-pointer
                 bg-green-600
                w-fit h-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
-            >
-              <p className="truncate text-sm font-medium text-white">
-                Finished
-              </p>
-            </div>
-          )}
-          <div
-            onClick={onClickCanceled}
-            className={`
+              >
+                <p className="truncate text-sm font-medium text-white">
+                  Finished
+                </p>
+              </div>
+            )}
+            <div
+              onClick={onClickCanceled}
+              className={`
               cursor-pointer
                 bg-red-700
                w-fit h-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
-          >
-            <p className="truncate text-sm font-medium text-white">Canceled</p>
+            >
+              <p className="truncate text-sm font-medium text-white">
+                Canceled
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
     </div>
   );
 }

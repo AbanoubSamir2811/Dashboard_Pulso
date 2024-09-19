@@ -35,7 +35,7 @@ function ReservationListItems({
   const [reservations, setReservations] = useState([]);
   useEffect(() => {
     const fetchReservationsWithUser = async () => {
-      let doctorId = localStorage.getItem("id");
+      let authId = localStorage.getItem("id");
 
       const usersRef = collection(db, "users");
       const reservationRef = collection(db, "reservations");
@@ -43,7 +43,11 @@ function ReservationListItems({
       const q = query(
         reservationRef,
         orderBy("reservationDateTime", "asc"),
-        where("doctor_id", "==", doctorId),
+        where(
+          localStorage.getItem("role") == "center" ? "center_id" : "doctor_id",
+          "==",
+          authId
+        ),
         where("status", "==", status ?? resrvationsStatus.pending),
         where("reservationDate", "==", helpersFunctions.getCurrentDate())
       );
@@ -91,9 +95,10 @@ function ReservationListItems({
     setOpenModal(false);
   }
 
-  const reservationList = reservations.map((reservation) => {
+  const reservationList = reservations.map((reservation, index) => {
     return (
       <ReservationItem
+        isFirst={index == 0}
         onClickCanceled={() => {
           setSelectedReservation(reservation);
           setOpenModal(true);
