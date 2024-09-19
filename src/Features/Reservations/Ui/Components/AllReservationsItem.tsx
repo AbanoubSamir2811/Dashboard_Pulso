@@ -20,13 +20,13 @@ function AllReservationsItem({
         <div>
           <div className="flex items-center space-x-4">
             <div className="shrink-0">
-              <img
-                alt=""
-                height="32"
-                src={cover}
-                width="32"
-                className="rounded-full"
-              />
+              {user.image && (
+                <img
+                  alt=""
+                  src={user.image}
+                  className="rounded-full h-[3rem] w-[3rem]  object-cover"
+                />
+              )}
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-gray-900 dark:text-white">
