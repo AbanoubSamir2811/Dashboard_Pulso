@@ -89,6 +89,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { emitGetBlogs } from "../departmentsSlice";
 import { emitGetSelectedDepartments } from "../getSelectedDepartmentsSlice";
+import { Label, Radio } from "flowbite-react";
 
 function Departments() {
   const dispatch = useDispatch();
@@ -135,11 +136,11 @@ function Departments() {
   return (
     <div>
       {departments.map((department) => (
-        <div key={department.id}>
+        <div key={department.id} className="flex items-center space-x-2 ">
           {" "}
           {/* Add a key for better performance */}
-          <input
-            type="checkbox"
+          <Radio
+            
             id={department.id}
             name={department.department}
             checked={
@@ -151,7 +152,7 @@ function Departments() {
             }
             onChange={handleChange}
           />
-          <label htmlFor={department.id}>{department.department}</label>
+          <Label htmlFor={department.id}>{department.department}</Label>
         </div>
       ))}
     </div>

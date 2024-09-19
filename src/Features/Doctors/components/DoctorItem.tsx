@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import cover from "../../../assets/doctor_1.png";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../../../Firebase/configs";
+import AppDivider from "../../../Core/globelComponents/AppDivider";
 
 function DoctorItem() {
   let [doctors, setDoctors]=useState([]);
@@ -51,6 +52,8 @@ function DoctorItem() {
             </p>
           </div>
         </div>
+        <br/>
+        <AppDivider/>
       </li>)}
     </div>
   );

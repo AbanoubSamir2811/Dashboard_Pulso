@@ -58,25 +58,26 @@ export default function CreateBlogPage() {
     }
   };
   return (
-    <div className="w-[50%] mx-auto my-auto mt-[2rem] ">
+    <div className="w-[60%] mx-auto my-[30px] mt-[2rem] ">
+    <div className="bg-white border border-gray-300 rounded-[20px] shadow-lg p-6"> 
       <form
-        onSubmit={handleSubmit(onSubmit,(e)=>console.log(e))
-        }
-        className="flex flex-col gap-[1.5rem]">
+        onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}
+        className="flex flex-col gap-[1.5rem]"
+      >
         <SelecteImg
-            errors={errors}
-            selectedImage={selectedImage}
-            handleFileChange={handleFileChange}
-            {...register("image", {
-              required: true,
-            })}
-          />
+          errors={errors}
+          selectedImage={selectedImage}
+          handleFileChange={handleFileChange}
+          {...register("image", {
+            required: true,
+          })}
+        />
         <div className="mx-auto w-[100%]">
           <Textarea
             {...register("title", {
               required: true,
             })}
-            placeholder="Blog title ..."
+            placeholder="Blog Title ..."
             rows={1}
           />
         </div>
@@ -115,5 +116,7 @@ export default function CreateBlogPage() {
         </Button>
       </form>
     </div>
+  </div>
   );
 }
+
