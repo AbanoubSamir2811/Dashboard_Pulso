@@ -60,11 +60,7 @@ export const authSlice = createSlice({
     });
 
     //! update current user data
-    builder.addCase(emitUpdateCurrentUserData.pending, (_state, action) => {});
-    builder.addCase(
-      emitUpdateCurrentUserData.fulfilled,
-      (_state, action) => {}
-    );
+    builder.addCase(emitUpdateCurrentUserData.fulfilled, (_state, action) => {});
     builder.addCase(emitUpdateCurrentUserData.rejected, (_state, action) => {
       throw new Error(action.error.message);
     });

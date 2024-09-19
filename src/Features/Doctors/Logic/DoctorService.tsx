@@ -36,7 +36,7 @@ export async function cancelEmployment(id , doctorId){
 
 // Update the timestamp field with the value from the server
   await updateDoc(employmentRef, {
-    centerId: ""
+    centerId: null
   });
 }
 

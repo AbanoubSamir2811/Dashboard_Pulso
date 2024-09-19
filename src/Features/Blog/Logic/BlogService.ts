@@ -40,6 +40,10 @@ export async function storeBlog( imageUrl, values) {
 }
 
 export async function updateBlog({ values }) {
+  let imageUrl = "";
+    if (values.image) {
+      imageUrl = await uploadImageAndGetUrl(values.image);
+    }
   console.log(values);
   const blogRef = doc(db, "blogs", values.id);
   const id = localStorage.getItem("id");
@@ -49,7 +53,7 @@ export async function updateBlog({ values }) {
   await updateDoc(blogRef, {
     title: values.title,
     content: values.content,
-    imageUrl: values.imageUrl
+    imageUrl: imageUrl
   });
 }
 

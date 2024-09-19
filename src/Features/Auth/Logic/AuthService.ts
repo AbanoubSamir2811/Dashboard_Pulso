@@ -32,32 +32,47 @@ export async function login({ values }) {
   });
 }
 
-export async function updateCurrentUserData({ values }) {
-  let id = auth.currentUser.uid;
-  let docRef = doc(db, "users", id);
-  const userDoc = await getDoc(docRef);
-  const currentData = userDoc.data();
-  const oldImageUrl = currentData?.imageUrl;
-  console.log(values)
-  if (values.imageUrl) {
-    if (oldImageUrl) {
-      const oldImageRef = ref(storage, oldImageUrl);
-      try {
-        await deleteObject(oldImageRef);
-      } catch (error) {
-        // throw error;
-      }
-    }
-    const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, localStorage.getItem("id"));
-    values.imageUrl = newImageUrl;
-  }
+// export async function updateCurrentUserData( values ) {
+//   console.log(values)
+//   // let id = auth.currentUser.uid;
+//   // let docRef = doc(db, "users", id);
+//   // const userDoc = await getDoc(docRef);
+//   // const currentData = userDoc.data();
+//   // const oldImageUrl = currentData?.imageUrl;
+//   console.log(values.imageUrl)
+//   // if (values.imageUrl) {
+//     // if (oldImageUrl) {
+//     //   const oldImageRef = ref(storage, `users/${localStorage.getItem("id")}`);
+//     //   try {
+//     //     await deleteObject(oldImageRef);
+//     //   } catch (error) {
+//     //     // throw error;
+//     //     console.log("error")
+//     //   }
+//     // }
+//     const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, localStorage.getItem("id"));
+//     values.imageUrl = newImageUrl;
+//   // }
 
-  console.log({ ...values });
-  return await updateDoc(docRef, { ...values });
+//   console.log({ ...values });
+//   return await updateDoc(docRef, { ...values });
+// }
+
+export async function updateCurrentUserData( {values} ) {
+  let imageUrl = "";
+    if (values.imageUrl) {
+      imageUrl = await uploadImageAndGetUrl(values.imageUrl);
+    }
+  console.log(values);
+  const blogRef = doc(db, "users", localStorage.getItem("id"));
+  await updateDoc(blogRef, {
+    name: values.name,
+    imageUrl: imageUrl
+  });
 }
 
-export async function uploadImageAndGetUrl(imageFile, userId) {
-  const imageRef = ref(storage, `users/${userId}/${imageFile.name}`);
+export async function uploadImageAndGetUrl(imageFile) {
+  const imageRef = ref(storage, `users/${ localStorage.getItem('id')}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
 }

@@ -6,8 +6,8 @@ import { db } from "../../../Firebase/configs";
 class AuthHelper {
   static async getCurrentAuth() {
     let id = localStorage.getItem("id") ?? "";
-    var docRef = doc(db, "users", id);
-    var data = await getDoc(docRef);
+    const docRef = doc(db, "users", id);
+    const data = await getDoc(docRef);
     return data.data();
   }
 }
