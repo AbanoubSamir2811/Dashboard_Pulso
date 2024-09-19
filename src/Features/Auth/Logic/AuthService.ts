@@ -23,13 +23,21 @@ export async function register({ values }) {
 }
 
 export async function login({ values }) {
-  return await signInWithEmailAndPassword(
+  var user = await signInWithEmailAndPassword(
     auth,
     values.email,
     values.password
-  ).then((e) => {
-    return e.user;
-  });
+  );
+  var data = await getUserData(user.user.uid);
+  if (data.data().role == "patient") {
+    throw new Error("cannot login as patient");
+  } else {
+    return user.user;
+  }
+}
+export async function getUserData(id) {
+  var docRef = await doc(db, "users", id);
+  return await getDoc(docRef);
 }
 
 // export async function updateCurrentUserData( values ) {
@@ -58,21 +66,21 @@ export async function login({ values }) {
 //   return await updateDoc(docRef, { ...values });
 // }
 
-export async function updateCurrentUserData( {values} ) {
+export async function updateCurrentUserData({ values }) {
   let imageUrl = "";
-    if (values.imageUrl) {
-      imageUrl = await uploadImageAndGetUrl(values.imageUrl);
-    }
+  if (values.imageUrl) {
+    imageUrl = await uploadImageAndGetUrl(values.imageUrl);
+  }
   console.log(values);
   const blogRef = doc(db, "users", localStorage.getItem("id"));
   await updateDoc(blogRef, {
     name: values.name,
-    imageUrl: imageUrl
+    imageUrl: imageUrl,
   });
 }
 
 export async function uploadImageAndGetUrl(imageFile) {
-  const imageRef = ref(storage, `users/${ localStorage.getItem('id')}`);
+  const imageRef = ref(storage, `users/${localStorage.getItem("id")}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
 }
