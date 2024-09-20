@@ -12,7 +12,7 @@ import {
   getDownloadURL,
   ref,
   uploadBytes,
-} from "@firebase/storage";
+} from "firebase/storage";
 
 export async function register({ values }) {
   return await createUserWithEmailAndPassword(
@@ -52,18 +52,21 @@ export async function updateCurrentUserData({ values }) {
       try {
         await deleteObject(oldImageRef);
       } catch (error) {
-        throw error;
+        throw new Error(error);
       }
     }
-    const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, id);
-    values.imageUrl = newImageUrl;
+    try {
+      const newImageUrl = await uploadImageAndGetUrl(values.imageUrl, id);
+      values.imageUrl = newImageUrl;
+    } catch (error) {
+      throw new Error(error);
+    }
   }
-  console.log({ ...values });
   return await updateDoc(docRef, { ...values });
 }
 
-export async function uploadImageAndGetUrl(imageFile) {
-  const imageRef = ref(storage, `users/${localStorage.getItem("id")}`);
+export async function uploadImageAndGetUrl(imageFile, id) {
+  const imageRef = ref(storage, `profileImages/${id}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
 }

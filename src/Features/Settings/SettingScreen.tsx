@@ -1,4 +1,5 @@
 import ChangePassword from "./Components/ChangePassword/ChangePassword";
+import EditCenterProfile from "./Components/EditProfile/EditCenterProfile";
 import EditProfile from "./Components/EditProfile/EditProfile";
 import { ToastContainer } from "react-toastify";
 
@@ -9,7 +10,11 @@ export default function SettingScreen() {
 
       <div className="container rounded-md bg-white gap-7 mx-auto w-full grid lg:grid-cols-2 md:grid-cols-1">
         <div>
-          <EditProfile />
+          {localStorage.getItem("role") == "center" ? (
+            <EditCenterProfile />
+          ) : (
+            <EditProfile />
+          )}
         </div>
         <div>
           <ChangePassword />

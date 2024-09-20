@@ -12,8 +12,8 @@
   "dependencies": {
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
+    "@firebase/storage": "^0.13.2",
     "@fontsource/roboto": "^5.0.15",
-    "@firebase/storage": "^0.13.1",
     "@hookform/resolvers": "^3.9.0",
     "@mui/x-date-pickers": "^7.16.0",
     "@reduxjs/toolkit": "^2.2.7",

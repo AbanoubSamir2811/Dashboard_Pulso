@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import AuthHelper from "../../../Auth/Logic/AuthHelper";
 import { toast } from "react-toastify";
 import SelecteImg from "../SelecteImg";
-import { useNavigate } from "react-router-dom";
 const schema = z.object({
   name: z.string().min(3, "Name must be at least 3 characters long"),
   imageUrl: z
@@ -36,7 +35,6 @@ function EditProfile() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const dispatch = useDispatch();
   const [email, setEmail] = useState("");
-  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -65,6 +63,7 @@ function EditProfile() {
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     try {
       let response = await dispatch(emitUpdateCurrentUserData(data));
+      console.log(response);
       if (response.error) {
         toast.error(response.error);
       } else {
@@ -106,13 +105,7 @@ function EditProfile() {
           <div className="mb-2 block">
             <Label htmlFor="email4" value="E-Mail" />
           </div>
-          <TextInput
-            disabled
-            id="email"
-            type="email"
-            icon={HiMail}
-            value={email}
-          />
+          <TextInput disabled type="email" icon={HiMail} value={email} />
         </div>
         {/* Name */}
         <div className="mb-2 block">
@@ -121,7 +114,6 @@ function EditProfile() {
           </div>
           <TextInput
             {...register("name")}
-            id="name"
             type="text"
             className=""
             placeholder="Enter Your Full Name"
@@ -135,7 +127,6 @@ function EditProfile() {
           </div>
           <TextInput
             {...register("phone")}
-            id="name"
             type="text"
             placeholder="000-000-0000"
           />
