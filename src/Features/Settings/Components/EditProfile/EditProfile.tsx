@@ -10,7 +10,6 @@ import AuthHelper from "../../../Auth/Logic/AuthHelper";
 import { toast } from "react-toastify";
 import SelecteImg from "../SelecteImg";
 import { useNavigate } from "react-router-dom";
-import { updateCurrentUserData } from "../../../Auth/Logic/AuthService";
 const schema = z.object({
   name: z.string().min(3, "Name must be at least 3 characters long"),
   imageUrl: z
@@ -64,9 +63,19 @@ function EditProfile() {
   }, []);
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
-    console.log(data);
-    dispatch(emitUpdateCurrentUserData({ ...data, id: data.id, imageUrl: selectedImage, info: data.info, phone: data.phone, examination_time_range:data.examination_time_range, name: data.name}));
-    navigate("/");
+    try {
+      let response = await dispatch(emitUpdateCurrentUserData(data));
+      if (response.error) {
+        toast.error(response.error);
+      } else {
+        toast.success("Profile Updated Successfully");
+      }
+    } catch (e) {
+      toast.error(e);
+      setError("root", {
+        message: `${e}`,
+      });
+    }
   };
 
   const handleFileChange = (event) => {
