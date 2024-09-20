@@ -1,6 +1,5 @@
 import {
   collection,
-
   where,
   getDocs,
   query,
@@ -15,24 +14,24 @@ import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { useId } from "react";
 
 export async function register({ values }) {
-    let imageUrl = "";
-    if (values.image) {
-      imageUrl = await uploadImageAndGetUrl(values.image);
-    }
-    await storeBlog( imageUrl, values);
+  let imageUrl = "";
+  if (values.image) {
+    imageUrl = await uploadImageAndGetUrl(values.image);
+  }
+  await storeBlog(imageUrl, values);
 }
 
 export async function uploadImageAndGetUrl(imageFile) {
-  const imageRef = ref(storage, `blogs/${ localStorage.getItem('id')! + Math.random()}`);
+  const imageRef = ref(storage, `blogs/${localStorage.getItem("id")}`);
   await uploadBytes(imageRef, imageFile);
   return await getDownloadURL(imageRef);
 }
 
-export async function storeBlog( imageUrl, values) {
-  console.log(values.content??'')
-  console.log(values.title??'')
+export async function storeBlog(imageUrl, values) {
+  console.log(values.content ?? "");
+  console.log(values.title ?? "");
   return await addDoc(collection(db, "blogs"), {
-    centerId: localStorage.getItem('id'),
+    centerId: localStorage.getItem("id"),
     content: values.content ?? "",
     title: values.title ?? "",
     imageUrl: imageUrl ?? "",
@@ -52,11 +51,9 @@ export async function updateBlog({ values }) {
   await updateDoc(blogRef, {
     title: values.title,
     content: values.content,
-    imageUrl: imageUrl
-    
+    imageUrl: imageUrl,
   });
 }
-
 
 export async function deleteBlog(id) {
   const blogRef = doc(db, "blogs", id);
