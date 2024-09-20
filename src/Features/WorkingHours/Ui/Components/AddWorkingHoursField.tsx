@@ -157,7 +157,7 @@ export default function BasicTimePicker({ selectedDay }) {
               control={control}
               defaultValue=""
               render={({ field }) => (
-                <TimePicker
+                <TimePicker 
                   label="Select Time"
                   name="q"
                   value={field.value ? dayjs(field.value) : null}
@@ -175,7 +175,7 @@ export default function BasicTimePicker({ selectedDay }) {
             />
           </LocalizationProvider>
           <button
-            className="bg-[#0047AB] text-white rounded-[.5rem] p-1 mx-2"
+            className="bg-blue-500 text-white rounded-[.5rem] p-2 mx-2"
             type="submit"
             disabled={isSubmitting}
           >

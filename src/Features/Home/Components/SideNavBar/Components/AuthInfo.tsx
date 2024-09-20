@@ -22,7 +22,7 @@ export default function AuthInfo() {
             src={authData?.imageUrl}
           />
         </div>
-        <p className="text-[1.5rem] font-bold">{authData?.name}</p>
+        <p className="text-[1.5rem] font-bold text-[#CBF2FE] ">{authData?.name}</p>
         <p>{authData?.email}</p>
       </div>
     </>

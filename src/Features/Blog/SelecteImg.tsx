@@ -23,7 +23,7 @@ export default function SelectImg({ selectedImage, handleFileChange, errors }) {
         <div className="w-fit h-fit text-red-600">{errors.image.message}</div>
       ) : (
         <span className="text-blue-400 underline text-[.8rem]">
-          Selecte Image
+          Select Image
         </span>
       )}
       <input
