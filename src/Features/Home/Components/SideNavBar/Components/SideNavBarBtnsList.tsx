@@ -4,6 +4,13 @@ import { AppAlertModal } from "../../../../Blog/Components/AppAlertModal";
 import SideNavBarBtn from "./SideNavBarBtn";
 import { useState } from "react";
 import AppDivider from "../../../../../Core/globelComponents/AppDivider";
+import { FaSignOutAlt } from "react-icons/fa";
+import { AiFillHome } from "react-icons/ai";
+import { FaStethoscope } from 'react-icons/fa';
+import { AiFillSetting } from 'react-icons/ai';
+import { AiFillCalendar } from 'react-icons/ai';
+import { AiOutlineFileText } from 'react-icons/ai';
+import { AiOutlineFolder } from 'react-icons/ai';
 
 export default function SideNavBarBtnsList() {
   const [openModal, setOpenModal] = useState(false);
@@ -16,17 +23,64 @@ export default function SideNavBarBtnsList() {
 
   return (
     <div className="text-white flex flex-col gap-[.8rem]">
-      <SideNavBarBtn target="" title={"Dashboard"} />
-      {localStorage.getItem("role") == "center" && <SideNavBarBtn target="departments" title={"Departments"} />}
-      {localStorage.getItem("role") == "center" && <SideNavBarBtn target="doctors" title={"Doctors"} />}
-      <SideNavBarBtn target="reservations" title={"Reservations"} />
+      <SideNavBarBtn
+        target=""
+        title={
+          <div className="flex items-center gap-2">
+            <AiFillHome />
+            Dashboard
+          </div>
+        }
+      />
+
+      {localStorage.getItem("role") == "center" && (
+        <SideNavBarBtn target="departments" title={
+          <div className="flex items-center gap-2">
+            <AiOutlineFolder />
+            Departments
+          </div>
+        } />
+      )}
+
+      {localStorage.getItem("role") == "center" && (
+        <SideNavBarBtn
+          target="doctors"
+          title={
+            <div className="flex items-center gap-2">
+              <FaStethoscope />
+              Doctors
+            </div>
+          }
+        />
+      )}
+
+      <SideNavBarBtn target="reservations" title={
+        <div className="flex items-center gap-2">
+          <AiFillCalendar />
+          Reservations
+        </div>
+      } />
       {/* <SideNavBarBtn target="working_hours" title={"Working hours"} /> */}
       {/* <SideNavBarBtn target="Summary" title={"Summary"} />
       <SideNavBarBtn target="Accounts" title={"Accounts"} /> */}
       {/* {localStorage.getItem("role") == "center" && <SideNavBarBtn target="create" title={"Add Blog"} />} */}
-      {localStorage.getItem("role") == "center" && <SideNavBarBtn target="blogs" title={"Blogs"} />}
-      {/* <SideNavBarBtn target="blogs" title={"Blogs"} /> */}
-      <SideNavBarBtn target="setting" title={"Settings"} />
+
+      {localStorage.getItem("role") == "center" && (
+        <SideNavBarBtn target="blogs" title={
+          <div className="flex items-center gap-2">
+            <AiOutlineFileText />
+            Blogs
+          </div>
+        } />
+      )}
+
+      <SideNavBarBtn target="setting" title={
+        <div className="flex items-center gap-2">
+          <AiFillSetting />
+          Settings
+        </div>
+      } />
+
       <div className="h-[.1rem]" />
       <AppDivider />
       <div className="h-[.1rem]" />
@@ -39,9 +93,14 @@ export default function SideNavBarBtnsList() {
         }}
         textSize="[.8rem]"
         PXSize="[2rem]"
-        PYSize="2"
-        text="Logout"
-        roundedSize="md"
+        PYSize="3"
+        text={
+          <div className="flex items-center gap-3">
+            <FaSignOutAlt />
+            Logout
+          </div>
+        }
+        roundedSize="[30px]"
         width="[100%]"
       />
       <AppAlertModal

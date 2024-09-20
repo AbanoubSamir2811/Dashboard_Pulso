@@ -19,6 +19,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PrescriptionModal } from "./PrescriptionModal";
 import helpersFunctions from "../../../../Core/Helpers/helpers_functions";
+import AppDivider from "../../../../Core/globelComponents/AppDivider";
 
 function ReservationListItems({
   title,
@@ -123,11 +124,13 @@ function ReservationListItems({
        "
       >
         <div className="flex justify-between">
-          <h5 className="font-semibold text-[1.2rem]">{title}</h5>
+          <h5 className="font-semibold text-2xl">{title}</h5>
           <div className="text-white bg-slate-700 px-[1rem] rounded-[.4rem] p-2 font-semibold text-[1.5rem]">
             {reservationList.length}
           </div>
         </div>
+        <br/>
+        <AppDivider/>
         <ul className="h-[100%] divide-y divide-gray-200 dark:divide-gray-700">
           {reservationList}
         </ul>

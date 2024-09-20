@@ -7,6 +7,7 @@ import SelecteImg from "./SelecteImg";
 import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { FaArrowLeft } from "react-icons/fa"; 
 
 const schema = z
   .object({
@@ -57,66 +58,76 @@ export default function CreateBlogPage() {
       // Set the image URL in the form data
     }
   };
+
+  const goBack = () => navigate(-1);
+
   return (
-    <div className="w-[60%] mx-auto my-[30px] mt-[2rem] ">
-    <div className="bg-white border border-gray-300 rounded-[20px] shadow-lg p-6"> 
-      <form
-        onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}
-        className="flex flex-col gap-[1.5rem]"
+    <div className="relative w-[60%] mx-auto my-[30px] mt-[2rem]">
+        <button 
+        onClick={goBack}
+        className="absolute top-[-50px] left-0 flex items-center text-gray-600 hover:text-black transition"
       >
-        <SelecteImg
-          errors={errors}
-          selectedImage={selectedImage}
-          handleFileChange={handleFileChange}
-          {...register("image", {
-            required: true,
-          })}
-        />
-        <div className="mx-auto w-[100%]">
-          <Textarea
-            {...register("title", {
-              required: true,
-            })}
-            placeholder="Blog Title ..."
-            rows={1}
-          />
-        </div>
-        <div className="mx-auto w-[100%] hidden">
-          <Textarea
-            {...register("centerId", {
-              required: true,
-            })}
-            placeholder="Blog title ..."
-            rows={1}
-            value={id}
-          />
-        </div>
-        {errors.title && (
-          <div className="text-red-600">{errors.title.message}</div>
-        )}
-        <div className="mx-auto w-[100%]">
-          <Textarea
-            {...register("content", {
-              required: true,
-            })}
-            placeholder="Blog Content ..."
-            rows={8}
-          />
-        </div>
-        {errors.content && (
-          <div className="text-red-600">{errors.content.message}</div>
-        )}
-        <Button
-          type="submit"
-          className="text-white font-bold"
-          gradientDuoTone="pinkToOrange"
-          disabled={isSubmitting}
+        <FaArrowLeft className="mr-2" />
+        <span>Back</span>
+      </button>
+      
+      <div className="bg-white border border-gray-300 rounded-[20px] shadow-lg p-6 relative">
+         <form
+          onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}
+          className="flex flex-col gap-[1.5rem]"
         >
-          {isSubmitting ? "Loading ..." : "Create"}
-        </Button>
-      </form>
+          <SelecteImg
+            errors={errors}
+            selectedImage={selectedImage}
+            handleFileChange={handleFileChange}
+            {...register("image", {
+              required: true,
+            })}
+          />
+          <div className="mx-auto w-[100%]">
+            <Textarea
+              {...register("title", {
+                required: true,
+              })}
+              placeholder="Blog Title ..."
+              rows={1}
+            />
+          </div>
+          <div className="mx-auto w-[100%] hidden">
+            <Textarea
+              {...register("centerId", {
+                required: true,
+              })}
+              placeholder="Blog title ..."
+              rows={1}
+              value={id}
+            />
+          </div>
+          {errors.title && (
+            <div className="text-red-600">{errors.title.message}</div>
+          )}
+          <div className="mx-auto w-[100%]">
+            <Textarea
+              {...register("content", {
+                required: true,
+              })}
+              placeholder="Blog Content ..."
+              rows={8}
+            />
+          </div>
+          {errors.content && (
+            <div className="text-red-600">{errors.content.message}</div>
+          )}
+          <Button
+            type="submit"
+            className="text-white font-bold"
+            gradientDuoTone="pinkToOrange"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Loading ..." : "Create"}
+          </Button>
+        </form>
+      </div>
     </div>
-  </div>
   );
 }
-

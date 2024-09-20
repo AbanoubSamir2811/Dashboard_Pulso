@@ -10,6 +10,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { listAll, ref } from "@firebase/storage";
 import { storage } from "../../Firebase/configs";
+import { FaArrowLeft } from "react-icons/fa";
 
 const schema = z
   .object({
@@ -84,9 +85,17 @@ export default function UpdateBlogPage() {
     }
   };
 
+  const goBack = () => navigate(-1);
 
   return (
-    <div className="w-[50%] mx-auto my-auto mt-[2rem] ">
+    <div className="relative w-[50%] mx-auto my-auto mt-[2rem] ">
+       <button 
+        onClick={goBack}
+        className="absolute top-[-50px] left-0 flex items-center text-gray-600 hover:text-black transition"
+      >
+        <FaArrowLeft className="mr-2" />
+        <span>Back</span>
+      </button>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-[1.5rem]"
@@ -148,12 +157,12 @@ export default function UpdateBlogPage() {
           onClickOk={() => {
             deleteTheBlog();
           }}
-          openModal={openModal}
+        openModal={openModal}           
           setOpenModal={() => {
             setOpenModal(!openModal);
           }}
         />
-        ;
+        
       </form>
     </div>
   );

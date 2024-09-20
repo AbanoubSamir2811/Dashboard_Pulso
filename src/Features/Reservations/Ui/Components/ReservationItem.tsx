@@ -44,7 +44,7 @@ function ReservationItem({
               className={`
               cursor-pointer
                 bg-green-600
-               w-fit h-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
+               w-fit h-fit  rounded-[30px] text-center p-2 font-semibold text-[1.5rem]`}
             >
               <p className="truncate text-sm font-medium text-white">
                 Finished

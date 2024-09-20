@@ -11,9 +11,9 @@ export default function SideNavBarBtn({
     <NavLink to={`/${target}`}>
       {({ isActive }) => (
         <div
-          className={`rounded p-3 font-bold transition duration-200 ${
+          className={`rounded-[30px] p-3 font-bold transition duration-200 ${
             isActive
-              ? "bg-[#CBF2FE] text-black"
+              ? "bg-[#CBF2FE] text-black "
               : "bg-black text-white hover:text-black hover:bg-[#CBF2FE]"
           }`}
         >

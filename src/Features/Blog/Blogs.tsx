@@ -67,7 +67,7 @@ function Blogs() {
                 <h1 className="text-2xl font-bold">Blogs</h1>
                 <button
                     onClick={() => navigate("/create")} 
-                    className="bg-blue-500 text-white px-4 py-2 rounded"
+                    className="bg-[#06B6D4] text-white px-5 py-[9px] rounded-[30px]"
                     
                 >
                     Add Blog
