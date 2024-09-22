@@ -1,5 +1,3 @@
-import { Button } from "flowbite-react";
-import cover from "../../../../assets/doctor_1.png";
 import resrvationsStatus from "../../../../Core/Helpers/reservationsStatus";
 import helpersFunctions from "../../../../Core/Helpers/helpers_functions";
 function AllReservationsItem({
@@ -44,15 +42,20 @@ function AllReservationsItem({
           </h1>
           <div
             className={`${
+              (helpersFunctions.isDateExpired(reservation.reservationDate) &&
+                reservation.status === resrvationsStatus.pending) ||
               reservation.status === resrvationsStatus.canceled
                 ? "bg-red-500"
                 : reservation.status === resrvationsStatus.pending
                 ? "bg-yellow-500"
                 : "bg-green-500"
-            } w-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
+            } w-fit rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
           >
             <p className="truncate text-sm font-medium text-white">
-              {reservation.status}
+              {helpersFunctions.isDateExpired(reservation.reservationDate) &&
+              reservation.status === resrvationsStatus.pending
+                ? "expired"
+                : reservation.status}
             </p>
           </div>
         </div>

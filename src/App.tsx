@@ -20,11 +20,10 @@ import { useEffect, useState } from "react";
 import AuthHelper from "./Features/Auth/Logic/AuthHelper";
 import IsCenter from "./Features/Auth/IsCenter";
 import IsDoctor from "./Features/Auth/IsDoctor";
-
+import ChatListScreen from "./Features/Chat/Ui/ChatListScreen";
+import ChatScreen from "./Features/Chat/Ui/ChatScreen";
 
 function App() {
- 
-
   return (
     <>
       <Routes>
@@ -41,13 +40,15 @@ function App() {
             <Route element={<IsCenter />}>
               <Route path="/blogs" element={<Blogs />} />
               <Route path="/update" element={<UpdateBlogPage />} />
-              <Route path="/create" element={<CreateBlogPage />} />          
+              <Route path="/create" element={<CreateBlogPage />} />
               <Route path="/departments" element={<Departiments />} />
               <Route path="/doctors" element={<DoctorsScreen />} />
-            </Route>  
+            </Route>
 
             <Route element={<IsDoctor />}>
               <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
+              <Route path="/chats" element={<ChatListScreen />} />
+              <Route path="/chat/:patientId" element={<ChatScreen />} />
             </Route>
             {/* <Route path="/working_hours" element={<WorkingHoursScreen />} /> */}
             {/* <Route path="/department" element={<Departiments />} /> */}

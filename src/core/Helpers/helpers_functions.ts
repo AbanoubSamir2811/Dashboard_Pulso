@@ -16,6 +16,14 @@ class helpersFunctions {
     const minutes = String(date.getMinutes()).padStart(2, "0");
     return `${year}-${month}-${day} ${hours}:${minutes}`;
   }
+
+  static isDateExpired(timestamp) {
+    const date = timestamp.toDate();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    date.setHours(0, 0, 0, 0);
+    return date < today;
+  }
 }
 
 export default helpersFunctions;

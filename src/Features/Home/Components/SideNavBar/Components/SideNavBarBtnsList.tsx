@@ -6,11 +6,12 @@ import { useState } from "react";
 import AppDivider from "../../../../../Core/globelComponents/AppDivider";
 import { FaSignOutAlt } from "react-icons/fa";
 import { AiFillHome } from "react-icons/ai";
-import { FaStethoscope } from 'react-icons/fa';
-import { AiFillSetting } from 'react-icons/ai';
-import { AiFillCalendar } from 'react-icons/ai';
-import { AiOutlineFileText } from 'react-icons/ai';
-import { AiOutlineFolder } from 'react-icons/ai';
+import { FaStethoscope } from "react-icons/fa";
+import { AiFillSetting } from "react-icons/ai";
+import { AiFillCalendar } from "react-icons/ai";
+import { AiOutlineFileText } from "react-icons/ai";
+import { AiOutlineFolder } from "react-icons/ai";
+import ChatListScreen from "../../../../Chat/Ui/ChatListScreen";
 
 export default function SideNavBarBtnsList() {
   const [openModal, setOpenModal] = useState(false);
@@ -34,12 +35,15 @@ export default function SideNavBarBtnsList() {
       />
 
       {localStorage.getItem("role") == "center" && (
-        <SideNavBarBtn target="departments" title={
-          <div className="flex items-center gap-2">
-            <AiOutlineFolder />
-            Departments
-          </div>
-        } />
+        <SideNavBarBtn
+          target="departments"
+          title={
+            <div className="flex items-center gap-2">
+              <AiOutlineFolder />
+              Departments
+            </div>
+          }
+        />
       )}
 
       {localStorage.getItem("role") == "center" && (
@@ -54,32 +58,52 @@ export default function SideNavBarBtnsList() {
         />
       )}
 
-      <SideNavBarBtn target="reservations" title={
-        <div className="flex items-center gap-2">
-          <AiFillCalendar />
-          Reservations
-        </div>
-      } />
+      <SideNavBarBtn
+        target="reservations"
+        title={
+          <div className="flex items-center gap-2">
+            <AiFillCalendar />
+            Reservations
+          </div>
+        }
+      />
       {/* <SideNavBarBtn target="working_hours" title={"Working hours"} /> */}
       {/* <SideNavBarBtn target="Summary" title={"Summary"} />
       <SideNavBarBtn target="Accounts" title={"Accounts"} /> */}
       {/* {localStorage.getItem("role") == "center" && <SideNavBarBtn target="create" title={"Add Blog"} />} */}
 
       {localStorage.getItem("role") == "center" && (
-        <SideNavBarBtn target="blogs" title={
-          <div className="flex items-center gap-2">
-            <AiOutlineFileText />
-            Blogs
-          </div>
-        } />
+        <SideNavBarBtn
+          target="blogs"
+          title={
+            <div className="flex items-center gap-2">
+              <AiOutlineFileText />
+              Blogs
+            </div>
+          }
+        />
+      )}
+      {localStorage.getItem("role") == "doctor" && (
+        <SideNavBarBtn
+          target="chats"
+          title={
+            <div className="flex items-center gap-2">
+              <AiOutlineFileText />
+              Chats
+            </div>
+          }
+        />
       )}
 
-      <SideNavBarBtn target="setting" title={
-        <div className="flex items-center gap-2">
-          <AiFillSetting />
-          Settings
-        </div>
-      } />
+      <SideNavBarBtn
+        target="setting"
+        title={
+          <div className="flex items-center gap-2">
+            <AiFillSetting />
+            Settings
+          </div>
+        }
+      />
 
       <div className="h-[.1rem]" />
       <AppDivider />
