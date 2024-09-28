@@ -3,10 +3,12 @@ function ReservationItem({
   reservation,
   onClickFinished,
   onClickCanceled,
+  onClickstart,
   isFirst,
 }: {
   onClickFinished: VoidFunction;
   onClickCanceled: VoidFunction;
+  onClickstart: any,
   reservation: any;
   isFirst: boolean;
 }) {
@@ -48,6 +50,18 @@ function ReservationItem({
             >
               <p className="truncate text-sm font-medium text-white">
                 Finished
+              </p>
+            </div>
+
+            <div
+              onClick={onClickstart}
+              className={`
+              cursor-pointer
+                bg-red-700
+               w-fit h-fit  rounded-[.4rem] text-center p-2 font-semibold text-[1.5rem]`}
+            >
+              <p className="truncate text-sm font-medium text-white">
+                Start vedio call
               </p>
             </div>
 

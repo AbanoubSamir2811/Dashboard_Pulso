@@ -19,7 +19,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PrescriptionModal } from "./PrescriptionModal";
 import helpersFunctions from "../../../../Core/Helpers/helpers_functions";
-import AppDivider from "../../../../Core/globelComponents/AppDivider";
+import { useNavigate, useNavigation } from "react-router-dom";
 
 function ReservationListItems({
   title,
@@ -36,7 +36,7 @@ function ReservationListItems({
   const [reservations, setReservations] = useState([]);
   useEffect(() => {
     const fetchReservationsWithUser = async () => {
-      let authId = localStorage.getItem("id");
+      let doctorId = localStorage.getItem("id");
 
       const usersRef = collection(db, "users");
       const reservationRef = collection(db, "reservations");
@@ -44,11 +44,7 @@ function ReservationListItems({
       const q = query(
         reservationRef,
         orderBy("reservationDateTime", "asc"),
-        where(
-          localStorage.getItem("role") == "center" ? "center_id" : "doctor_id",
-          "==",
-          authId
-        ),
+        where("doctor_id", "==", doctorId),
         where("status", "==", status ?? resrvationsStatus.pending),
         where("reservationDate", "==", helpersFunctions.getCurrentDate())
       );
@@ -96,10 +92,15 @@ function ReservationListItems({
     setOpenModal(false);
   }
 
-  const reservationList = reservations.map((reservation, index) => {
+  const navigate = useNavigate();
+  function onClickstart(reservation){
+    setSelectedReservation(reservation);
+    navigate("/qrcode");
+  }
+  const reservationList = reservations.map((reservation) => {
     return (
       <ReservationItem
-        isFirst={index == 0}
+      onClickstart={()=>onClickstart(reservation)}
         onClickCanceled={() => {
           setSelectedReservation(reservation);
           setOpenModal(true);
@@ -111,6 +112,7 @@ function ReservationListItems({
         }}
         key={reservation.id}
         reservation={reservation}
+        isFirst={true}
       />
     );
   });
@@ -124,13 +126,11 @@ function ReservationListItems({
        "
       >
         <div className="flex justify-between">
-          <h5 className="font-semibold text-2xl">{title}</h5>
+          <h5 className="font-semibold text-[1.2rem]">{title}</h5>
           <div className="text-white bg-slate-700 px-[1rem] rounded-[.4rem] p-2 font-semibold text-[1.5rem]">
             {reservationList.length}
           </div>
         </div>
-        <br/>
-        <AppDivider/>
         <ul className="h-[100%] divide-y divide-gray-200 dark:divide-gray-700">
           {reservationList}
         </ul>

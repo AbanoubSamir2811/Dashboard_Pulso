@@ -22,6 +22,7 @@ import IsCenter from "./Features/Auth/IsCenter";
 import IsDoctor from "./Features/Auth/IsDoctor";
 import ChatListScreen from "./Features/Chat/Ui/ChatListScreen";
 import ChatScreen from "./Features/Chat/Ui/ChatScreen";
+import JitsiMeetComponent from "./Features/QR Quede/QrQuede";
 
 function App() {
   return (
@@ -49,6 +50,7 @@ function App() {
               <Route path="/doctor_profile/:id" element={<DoctorProfile />} />
               <Route path="/chats" element={<ChatListScreen />} />
               <Route path="/chat/:patientId" element={<ChatScreen />} />
+              <Route path="/qrcode" element={<JitsiMeetComponent />} />
             </Route>
             {/* <Route path="/working_hours" element={<WorkingHoursScreen />} /> */}
             {/* <Route path="/department" element={<Departiments />} /> */}
