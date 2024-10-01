@@ -8,7 +8,7 @@ function ReservationItem({
 }: {
   onClickFinished: VoidFunction;
   onClickCanceled: VoidFunction;
-  onClickstart: any,
+  onClickstart: any;
   reservation: any;
   isFirst: boolean;
 }) {
@@ -53,7 +53,7 @@ function ReservationItem({
               </p>
             </div>
 
-            <div
+            {/* <div
               onClick={onClickstart}
               className={`
               cursor-pointer
@@ -63,7 +63,7 @@ function ReservationItem({
               <p className="truncate text-sm font-medium text-white">
                 Start vedio call
               </p>
-            </div>
+            </div> */}
 
             <div
               onClick={onClickCanceled}

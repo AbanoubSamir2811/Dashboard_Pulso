@@ -93,14 +93,14 @@ function ReservationListItems({
   }
 
   const navigate = useNavigate();
-  function onClickstart(reservation){
+  function onClickstart(reservation) {
     setSelectedReservation(reservation);
     navigate("/qrcode");
   }
   const reservationList = reservations.map((reservation) => {
     return (
       <ReservationItem
-      onClickstart={()=>onClickstart(reservation)}
+        onClickstart={() => onClickstart(reservation)}
         onClickCanceled={() => {
           setSelectedReservation(reservation);
           setOpenModal(true);
@@ -112,7 +112,7 @@ function ReservationListItems({
         }}
         key={reservation.id}
         reservation={reservation}
-        isFirst={true}
+        isFirst={reservations.indexOf(reservation) === 0}
       />
     );
   });
