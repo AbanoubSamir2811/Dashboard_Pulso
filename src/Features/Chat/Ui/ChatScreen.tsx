@@ -10,6 +10,7 @@ import {
   getDoc,
   doc,
   orderBy,
+  updateDoc,
 } from "firebase/firestore";
 import { db } from "../../../Firebase/configs";
 import { useParams } from "react-router-dom";
@@ -73,6 +74,10 @@ export default function ChatScreen() {
         sender_id: localStorage.getItem("id"),
         message: newMessage,
         created_at: serverTimestamp(),
+      });
+      await updateDoc(doc(db, "chats", chatId), {
+        created_at: serverTimestamp(),
+        last_message: newMessage,
       });
       setNewMessage("");
     }
