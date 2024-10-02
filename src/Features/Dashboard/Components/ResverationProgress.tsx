@@ -1,6 +1,6 @@
 import { Card, Progress } from "flowbite-react";
 
-function ResverationProgress({reservations}) {
+function ResverationProgress({}) {
   return (
     <Card className="w-[100%]">
       <div className="flex flex-col gap-2">
@@ -9,6 +9,7 @@ function ResverationProgress({reservations}) {
         <div className="text-base font-medium text-blue-700">
           Maternity ward
         </div>
+        
         <Progress progress={45} color="blue" />
         <div className="text-base font-medium text-red-700">Pediatrics Department</div>
         <Progress progress={70} color="red" />
