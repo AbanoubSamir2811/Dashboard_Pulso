@@ -25,42 +25,38 @@ export default function ChatListScreen() {
     setLoading(true);
     const chatQuery = query(
       collection(db, "chats"),
-      where("doctor_id", "==", localStorage.getItem("id"))
+      where("doctor_id", "==", localStorage.getItem("id")),
+      orderBy("created_at", "desc")
     );
     const querySnapshot = await getDocs(chatQuery);
-    const fetchedChats = [];
-
-    for (const chatDoc of querySnapshot.docs) {
-      const chatData = { id: chatDoc.id, ...chatDoc.data() };
-      const messagesRef = collection(db, "chats", chatDoc.id, "messages");
-      const lastMessageQuery = query(
-        messagesRef,
-        orderBy("created_at", "desc"),
-        limit(1)
-      );
-      const lastMessageSnapshot = await getDocs(lastMessageQuery);
-      if (!lastMessageSnapshot.empty) {
-        const lastMessage = lastMessageSnapshot.docs[0].data();
-        chatData.lastMessage = lastMessage;
-        if (chatData.patient_id) {
-          const patientRef = doc(db, "users", chatData.patient_id);
-          const patientSnapshot = await getDoc(patientRef);
-          if (patientSnapshot.exists()) {
-            chatData.patient = patientSnapshot.data();
-          } else {
-            console.log("Doctor not found for ID:", chatData.patient_id);
-          }
-        } else {
-          console.log("Doctor ID is missing for chat:", chatData.id);
-        }
-
-        fetchedChats.push(chatData);
-      }
-    }
-
-    setChats(fetchedChats);
-    setLoading(false);
+    await Promise.all(
+      querySnapshot.docs.map(async (doc) => {
+        var patientId = doc.data().patient_id;
+        var patientData = await getPatientData(patientId);
+        const chatData = {
+          id: doc.id,
+          ...doc.data(),
+          patient: { ...patientData },
+        };
+        return chatData;
+      })
+    )
+      .then((chatList) => {
+        setChats(chatList);
+        console.log(chatList.length);
+        setLoading(false);
+      })
+      .catch((e) => {
+        console.error(e);
+        setChats([]);
+        setLoading(false);
+      });
   };
+  async function getPatientData(patientId) {
+    const patientRef = doc(db, "users", patientId);
+    const patientSnapshot = await getDoc(patientRef);
+    return patientSnapshot.data();
+  }
 
   return (
     <div className="mx-auto w-[50%] h-[75vh]">
@@ -89,7 +85,7 @@ export default function ChatListScreen() {
                 <h1 className="text-[1rem] font-bold">{chat?.patient?.name}</h1>
               </div>
               <p className="text-sm text-gray-600">
-                Last message: {chat.lastMessage?.message}
+                Last message: {chat.last_message ?? ""}
               </p>
             </li>
           ))}
