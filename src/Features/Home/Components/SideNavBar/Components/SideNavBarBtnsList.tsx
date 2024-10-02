@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import AppButton from "../../../../../core/globelComponents/AppButton";
 import { AppAlertModal } from "../../../../Blog/Components/AppAlertModal";
 import SideNavBarBtn from "./SideNavBarBtn";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AppDivider from "../../../../../Core/globelComponents/AppDivider";
 import { FaSignOutAlt } from "react-icons/fa";
 import { AiFillHome } from "react-icons/ai";
@@ -15,6 +15,7 @@ import ChatListScreen from "../../../../Chat/Ui/ChatListScreen";
 
 export default function SideNavBarBtnsList() {
   const [openModal, setOpenModal] = useState(false);
+  const [role, setRole] = useState("");
   const navigate = useNavigate();
 
   function logout() {
@@ -22,6 +23,13 @@ export default function SideNavBarBtnsList() {
     navigate("/login");
   }
 
+  useEffect(()=>{
+    setRole(localStorage.getItem('role'))
+  },[])
+
+  useEffect(()=>{
+    setRole(localStorage.getItem('role'))
+  },[role])
   return (
     <div className="text-white flex flex-col gap-[.8rem]">
       <SideNavBarBtn
@@ -34,7 +42,7 @@ export default function SideNavBarBtnsList() {
         }
       />
 
-      {localStorage.getItem("role") == "center" && (
+      {role == "center" && (
         <SideNavBarBtn
           target="departments"
           title={
@@ -46,7 +54,7 @@ export default function SideNavBarBtnsList() {
         />
       )}
 
-      {localStorage.getItem("role") == "center" && (
+      {role == "center" && (
         <SideNavBarBtn
           target="doctors"
           title={
@@ -72,7 +80,7 @@ export default function SideNavBarBtnsList() {
       <SideNavBarBtn target="Accounts" title={"Accounts"} /> */}
       {/* {localStorage.getItem("role") == "center" && <SideNavBarBtn target="create" title={"Add Blog"} />} */}
 
-      {localStorage.getItem("role") == "center" && (
+      {role == "center" && (
         <SideNavBarBtn
           target="blogs"
           title={
@@ -83,7 +91,7 @@ export default function SideNavBarBtnsList() {
           }
         />
       )}
-      {localStorage.getItem("role") == "doctor" && (
+      {role == "doctor" && (
         <SideNavBarBtn
           target="chats"
           title={

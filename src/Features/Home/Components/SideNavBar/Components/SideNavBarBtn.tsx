@@ -4,7 +4,7 @@ export default function SideNavBarBtn({
   title,
   target,
 }: {
-  title: string;
+  title: any;
   target: string;
 }) {
   return (
