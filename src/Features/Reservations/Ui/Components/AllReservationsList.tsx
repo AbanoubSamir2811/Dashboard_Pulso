@@ -66,6 +66,8 @@ function AllReservationsList({}: {}) {
     };
 
     fetchReservationsWithUser();
+    console.log(reservations)
+
   }, [status]);
 
   function cancelReservation() {

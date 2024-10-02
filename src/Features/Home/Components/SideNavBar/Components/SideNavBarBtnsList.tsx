@@ -12,6 +12,8 @@ import { AiFillCalendar } from "react-icons/ai";
 import { AiOutlineFileText } from "react-icons/ai";
 import { AiOutlineFolder } from "react-icons/ai";
 import ChatListScreen from "../../../../Chat/Ui/ChatListScreen";
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "../../../../../Firebase/configs";
 
 export default function SideNavBarBtnsList() {
   const [openModal, setOpenModal] = useState(false);
@@ -24,12 +26,15 @@ export default function SideNavBarBtnsList() {
   }
 
   useEffect(()=>{
-    setRole(localStorage.getItem('role'))
-  },[])
-
-  useEffect(()=>{
-    setRole(localStorage.getItem('role'))
+    let id = localStorage.getItem("id") ?? "";
+    var docRef = doc(db, "users", id);
+    onSnapshot(docRef, (doc) => {
+      setRole(doc.data().role);
+    });
+    console.log(role)
   },[role])
+
+
   return (
     <div className="text-white flex flex-col gap-[.8rem]">
       <SideNavBarBtn

@@ -36,18 +36,22 @@ function ReservationListItems({
   const [reservations, setReservations] = useState([]);
   useEffect(() => {
     const fetchReservationsWithUser = async () => {
-      let doctorId = localStorage.getItem("id");
-
       const usersRef = collection(db, "users");
       const reservationRef = collection(db, "reservations");
+      let authId = localStorage.getItem("id");
 
-      const q = query(
+      let q = query(
         reservationRef,
-        orderBy("reservationDateTime", "asc"),
-        where("doctor_id", "==", doctorId),
-        where("status", "==", status ?? resrvationsStatus.pending),
-        where("reservationDate", "==", helpersFunctions.getCurrentDate())
+        where(
+          localStorage.getItem("role") == "center" ? "center_id" : "doctor_id",
+          "==",
+          authId
+        ),
+        orderBy("reservationDateTime", "asc")
       );
+      if (status) {
+        q = query(q, where("status", "==", status));
+      }
       onSnapshot(q, async (querySnapshot) => {
         const data = await Promise.all(
           querySnapshot.docs.map(async (reservationDoc) => {
@@ -68,6 +72,8 @@ function ReservationListItems({
     };
 
     fetchReservationsWithUser();
+    console.log(reservations)
+
   }, []);
 
   function cancelReservation() {
